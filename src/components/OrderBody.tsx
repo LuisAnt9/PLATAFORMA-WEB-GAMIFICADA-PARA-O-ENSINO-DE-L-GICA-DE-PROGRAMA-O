@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { OrderView } from "@/lib/grading";
+import { primaryButton } from "./ui";
 
 export interface OrderResult {
   passed: boolean;
@@ -35,6 +36,27 @@ export default function OrderBody({
     dir: "up" | "down";
   } | null>(null);
   const [announce, setAnnounce] = useState("");
+  const rows = useRef(new Map<string, HTMLLIElement>());
+  const [dragging, setDragging] = useState<string | null>(null);
+
+  /** Arrastar com mouse ou toque: a peça segue o ponteiro e a lista se reorganiza ao vivo. */
+  function dragMove(e: React.PointerEvent, text: string) {
+    if (dragging !== text) return;
+    const others = order
+      .filter((t) => t !== text)
+      .map((t) => rows.current.get(t)?.getBoundingClientRect());
+    if (others.some((r) => !r)) return;
+    // posição de destino = quantos dos outros passos estão acima do ponteiro
+    const target = others.filter(
+      (r) => r && e.clientY > r.top + r.height / 2,
+    ).length;
+    const from = order.indexOf(text);
+    if (target === from) return;
+    const next = order.filter((t) => t !== text);
+    next.splice(target, 0, text);
+    onChange(next);
+    setAnnounce(`"${text}" agora na posição ${target + 1} de ${order.length}.`);
+  }
 
   // devolve o foco ao botão do passo que acabou de ser movido
   useEffect(() => {
@@ -68,14 +90,38 @@ export default function OrderBody({
       className="space-y-3"
     >
       <p id="ordem-ajuda" className="text-sm text-zinc-600 dark:text-zinc-400">
-        Coloque os passos na ordem certa usando os botões de seta de cada passo.
+        Arraste os passos pela alça (⋮⋮) até a ordem certa. Também dá para usar as setas de cada passo.
       </p>
       <ol aria-describedby="ordem-ajuda" className="space-y-2">
         {order.map((text, i) => (
           <li
             key={text}
-            className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900"
+            ref={(el) => {
+              if (el) rows.current.set(text, el);
+              else rows.current.delete(text);
+            }}
+            className={`flex items-center gap-3 rounded-xl border-2 border-b-4 bg-white p-3 transition-shadow dark:bg-zinc-900 ${
+              dragging === text
+                ? "border-sky-500 shadow-xl dark:border-sky-600"
+                : "border-zinc-200 dark:border-zinc-800"
+            }`}
           >
+            <span
+              aria-hidden
+              title="Arraste para mover"
+              onPointerDown={(e) => {
+                if (disabled || e.button > 0) return;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                setDragging(text);
+              }}
+              onPointerMove={(e) => dragMove(e, text)}
+              onPointerUp={() => setDragging(null)}
+              onPointerCancel={() => setDragging(null)}
+              style={{ touchAction: "none" }}
+              className="flex h-10 w-7 shrink-0 cursor-grab select-none items-center justify-center rounded-lg text-xl leading-none text-zinc-400 hover:bg-zinc-100 active:cursor-grabbing dark:hover:bg-zinc-800"
+            >
+              ⋮⋮
+            </span>
             <span
               aria-hidden
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-sm font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
@@ -117,7 +163,7 @@ export default function OrderBody({
       <button
         type="submit"
         disabled={disabled}
-        className="rounded-xl bg-emerald-700 px-5 py-2.5 font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
+        className={`${primaryButton} disabled:opacity-50`}
       >
         Verificar ordem
       </button>

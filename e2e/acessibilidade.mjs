@@ -68,7 +68,7 @@ const pages=[
   {name:"progresso",role:"aluno",path:"/progresso",wait:"text=Histórico de atividades"},
   {name:"conquistas",role:"aluno",path:"/conquistas",wait:"text=Missões de hoje"},
   {name:"ex-escolha",role:"aluno",path:"/exercicio/ch1",wait:"text=Antes de começar"},
-  {name:"ex-lacuna",role:"aluno",path:"/exercicio/bl1",wait:"input[aria-label='Lacuna 1']"},
+  {name:"ex-lacuna",role:"aluno",path:"/exercicio/bl1",wait:"button[data-slot]"},
   {name:"ex-codigo",role:"aluno",path:"/exercicio/cd1",wait:".cm-content"},
   {name:"ex-interpretacao",role:"aluno",path:"/exercicio/int1",wait:"[aria-label=\x27Trecho de código\x27]"},
   {name:"ex-ordenacao",role:"aluno",path:"/exercicio/ord1",wait:"text=Verificar ordem"},

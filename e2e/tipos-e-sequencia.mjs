@@ -74,8 +74,21 @@ const headerStreak=async p=>(await p.locator("header [aria-label^='Sequência']"
   ok("sugere o próximo exercício", (await p.locator("main").innerText()).includes("Próximo: Complete a condicional"));
 
   await p.click("text=Próximo: Complete a condicional");
+  await p.waitForSelector("button[data-slot]");
+  ok("lacunas aparecem como espaços no código, com um banco de peças (respostas + alternativas)", await p.locator("button[data-slot]").count()===2 && await p.locator("ul[aria-label='Banco de peças'] button").count()>=4);
+  const peca=t=>p.locator("ul[aria-label='Banco de peças'] button",{hasText:new RegExp("^"+t+"$")});
+  const lac=n=>p.locator(`button[data-slot='${n}']`);
+  await peca("else").click();
+  ok("tocar na peça encaixa na primeira lacuna vazia e a peça fica usada", (await lac(0).innerText()).trim()==="else" && await peca("else").isDisabled());
+  await lac(0).click();
+  ok("tocar na lacuna preenchida devolve a peça ao banco", (await lac(0).innerText()).trim()==="" && await peca("else").isEnabled());
+  const box=await peca("else").boundingBox(), alvo=await lac(1).boundingBox();
+  await p.mouse.move(box.x+box.width/2,box.y+box.height/2); await p.mouse.down();
+  await p.mouse.move(alvo.x+alvo.width/2,alvo.y+alvo.height/2,{steps:8}); await p.mouse.up();
+  ok("arrastar a peça até a lacuna 2 encaixa nela", (await lac(1).innerText()).trim()==="else" && (await lac(0).innerText()).trim()==="");
+  await p.click("button:has-text('Digitar em vez de arrastar')");
   await p.waitForSelector("input[aria-label='Lacuna 1']");
-  ok("lacunas aparecem como campos dentro do código", await p.locator("input[aria-label^='Lacuna']").count()===2);
+  ok("no modo digitar, as lacunas são campos e mantêm o que já foi colocado", await p.locator("input[aria-label^='Lacuna']").count()===2 && (await p.locator("input[aria-label='Lacuna 2']").inputValue())==="else");
   await p.fill("input[aria-label='Lacuna 1']","iff"); await p.fill("input[aria-label='Lacuna 2']","else");
   await p.click("button:has-text('Verificar respostas')");
   await p.waitForSelector("text=1 de 2 lacunas corretas");

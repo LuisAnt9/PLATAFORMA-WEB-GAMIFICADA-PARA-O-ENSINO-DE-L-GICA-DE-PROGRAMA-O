@@ -51,6 +51,8 @@ export interface ExerciseConfig {
   correct?: number;
   template?: string;
   blanks?: { answers: string[] }[];
+  /** Lacunas: peças erradas extras no banco de palavras (opcional). */
+  distractors?: string[];
   /** Interpretação de código: trecho a ser lido. */
   code?: string;
   /** Ordenação: os passos, na ordem correta. */

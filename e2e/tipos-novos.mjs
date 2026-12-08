@@ -98,6 +98,16 @@ const runCode=async p=>{ await p.locator(".cm-content").first().focus(); await p
   ok("o foco acompanha o passo movido", (await p.evaluate(()=>document.activeElement?.getAttribute("aria-label")||"")).includes(primeiro));
   ok("a nova posição é anunciada para leitores de tela", (await p.locator("p[role=status].sr-only").innerText()).includes("agora na posição 2 de 4"));
   await p.keyboard.press("Tab");
+  // arrastar pela alça: o último passo vai para o topo
+  {
+    const antes=await ordem();
+    const alca=p.locator("ol >> li").last().locator("span[title='Arraste para mover']");
+    const b=await alca.boundingBox(), topo=await p.locator("ol >> li").first().boundingBox();
+    await p.mouse.move(b.x+b.width/2,b.y+b.height/2); await p.mouse.down();
+    await p.mouse.move(b.x+b.width/2,topo.y+2,{steps:12}); await p.mouse.up();
+    const depoisArrastar=await ordem();
+    ok("arrastar a alça move o passo e reordena a lista", depoisArrastar[0]===antes.at(-1) && depoisArrastar.length===4 && [...depoisArrastar].sort().join()===[...antes].sort().join());
+  }
   // tenta verificar na ordem atual (errada) com o teclado
   await p.getByRole("button",{name:"Verificar ordem"}).focus(); await p.keyboard.press("Enter");
   await p.waitForSelector("text=posição certa");

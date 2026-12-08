@@ -358,6 +358,8 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
       {blank && (
         <BlankBody
           view={blank}
+          seed={exercise.id}
+          extra={Array.isArray(exercise.config.distractors) ? exercise.config.distractors.filter((x): x is string => typeof x === "string") : []}
           answers={answers}
           result={blankResult}
           disabled={busy}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "./AuthProvider";
+import Mascot from "./Mascot";
 import ThemeToggle from "./ThemeToggle";
 import { useStreak } from "@/lib/activity-store";
 import { useBadgeContext, useTotalXp } from "./useBadgeContext";
@@ -40,7 +41,7 @@ export default function Header() {
   const { level, next, progress: pct } = levelInfo(xp);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
+    <header className="sticky top-0 z-30 border-b-2 border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
       <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link
@@ -49,11 +50,13 @@ export default function Header() {
           >
             <span
               aria-hidden
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-700 font-mono text-sm text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 dark:bg-sky-950"
             >
-              {"</>"}
+              <Mascot size={28} className="!animate-none" />
             </span>
-            Lógica Gamificada
+            <span className="text-lg font-extrabold tracking-tight">
+              Lógica <span className="text-emerald-600 dark:text-emerald-400">Gamificada</span>
+            </span>
           </Link>
           {profile && (
             <nav aria-label="Principal" className="flex flex-wrap gap-1 text-sm">
@@ -68,9 +71,9 @@ export default function Header() {
                     key={n.href}
                     href={n.href}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded-lg px-3 py-1.5 ${
+                    className={`rounded-xl px-3 py-1.5 ${
                       active
-                        ? "bg-emerald-100 font-medium text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
+                        ? "bg-emerald-100 font-semibold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
                         : "text-zinc-600 hover:bg-zinc-100 hover:text-foreground dark:text-zinc-400 dark:hover:bg-zinc-800"
                     }`}
                   >
@@ -93,14 +96,14 @@ export default function Header() {
                     : "Pratique hoje para começar uma sequência"
                 }
                 aria-label={`Sequência: ${streak.current} ${streak.current === 1 ? "dia" : "dias"}`}
-                className={`rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800 ${streak.current > 0 ? "" : "grayscale"}`}
+                className={`rounded-full px-2.5 py-1 font-semibold ${streak.current > 0 ? "bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-200" : "bg-zinc-100 grayscale dark:bg-zinc-800"}`}
               >
                 🔥 {streak.current}
               </span>
             )}
             <span
               title="Medalhas conquistadas"
-              className="rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800"
+              className="rounded-full bg-amber-100 px-2.5 py-1 font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-200"
             >
               🏅 {earnedBadges(badgeCtx).length}
             </span>

@@ -39,6 +39,7 @@ import { useCatalog } from "./CatalogProvider";
 import ChoiceBody from "./ChoiceBody";
 import CodeEditor from "./CodeEditor";
 import HintPanel from "./HintPanel";
+import Mascot from "./Mascot";
 import OrderBody, { type OrderResult } from "./OrderBody";
 import SolutionPanel from "./SolutionPanel";
 import TestList from "./TestList";
@@ -450,19 +451,29 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
         {gain && (
           <div
             role="status"
-            className="space-y-1 rounded-lg bg-emerald-100 p-3 text-sm dark:bg-emerald-900"
+            className="pop-in flex items-center gap-4 rounded-2xl border-2 border-emerald-300 bg-gradient-to-r from-emerald-100 to-sky-100 p-4 text-sm dark:border-emerald-800 dark:from-emerald-950 dark:to-sky-950"
           >
-            {(gain.xp > 0 || gain.badges.length > 0) && (
-              <p>
-                {gain.xp > 0 && `+${gain.xp} XP`}
-                {gain.xp > 0 && gain.badges.length > 0 && " · "}
-                {gain.badges.length > 0 &&
-                  `🏅 Nova medalha: ${gain.badges.join(", ")}`}
+            <Mascot mood="comemorando" size={72} className="shrink-0" />
+            <div className="min-w-0 space-y-1">
+              <p className="text-base font-bold text-emerald-900 dark:text-emerald-200">
+                Muito bem!
               </p>
-            )}
-            {gain.extras.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
+              {(gain.xp > 0 || gain.badges.length > 0) && (
+                <p>
+                  {gain.xp > 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-200 px-2.5 py-0.5 font-bold text-amber-950">
+                      <span aria-hidden>⚡</span>+{gain.xp} XP
+                    </span>
+                  )}
+                  {gain.xp > 0 && gain.badges.length > 0 && " · "}
+                  {gain.badges.length > 0 &&
+                    `🏅 Nova medalha: ${gain.badges.join(", ")}`}
+                </p>
+              )}
+              {gain.extras.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
           </div>
         )}
         {passedNow && nextExercise && (

@@ -4,10 +4,10 @@ export const card =
   "rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900";
 
 export const primaryButton =
-  "inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 font-medium text-white shadow-sm hover:bg-emerald-800";
+  "btn-game inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 font-semibold text-white shadow-[0_4px_0_0_#064e3b] hover:bg-emerald-600";
 
 export const secondaryButton =
-  "inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800";
+  "btn-game inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 font-medium shadow-[0_3px_0_0_#d4d4d8] hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-[0_3px_0_0_#27272a] dark:hover:bg-zinc-800";
 
 export function ProgressBar({
   value,
@@ -23,10 +23,10 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(value * 100)}
-      className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
+      className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
     >
       <div
-        className="h-full rounded-full bg-emerald-600 transition-[width]"
+        className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-[width]"
         style={{ width: `${Math.round(value * 100)}%` }}
       />
     </div>

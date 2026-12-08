@@ -12,6 +12,7 @@ import { useStudent } from "./useStudent";
 import Missions from "./Missions";
 import { AssignmentRow, useMyAssignments } from "./MyAssignments";
 import { isPending } from "@/lib/assignments";
+import Mascot from "./Mascot";
 import { Pill, ProgressBar, card, primaryButton } from "./ui";
 
 function DashboardContent() {
@@ -35,50 +36,57 @@ function DashboardContent() {
 
   return (
     <div className="space-y-8">
-      <section className={`${card} p-6`}>
-        <div className="flex flex-wrap items-start justify-between gap-6">
-          <div className="min-w-0 flex-1 basis-64">
-            <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
-              Lógica de programação
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-              {s.solvedCount === 0
-                ? `Bem-vindo${firstName ? `, ${firstName}` : ""}!`
-                : `Olá${firstName ? `, ${firstName}` : ""}!`}
-            </h1>
-            <p className="mt-1 text-zinc-600 dark:text-zinc-400">
-              {s.upNext
-                ? s.solvedCount === 0
-                  ? "Resolva desafios em JavaScript, ganhe XP e conquiste medalhas."
-                  : "Continue de onde você parou."
-                : s.published.length > 0
-                  ? "Você concluiu todos os exercícios publicados. Parabéns!"
-                  : "Ainda não há exercícios publicados."}
-            </p>
-            {s.upNext && (
-              <>
-                {nextLesson && (
-                  <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
-                    Próxima lição: <strong>{nextLesson.title}</strong>
-                  </p>
-                )}
-                <Link
-                  href={`/exercicio/${s.upNext.id}`}
-                  className={`mt-3 ${primaryButton}`}
-                >
-                  {s.solvedCount === 0 ? "Começar" : "Continuar"}:{" "}
-                  {s.upNext.title}
-                  <span aria-hidden>→</span>
-                </Link>
-              </>
-            )}
+      <section className="overflow-hidden rounded-3xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-6 shadow-sm dark:border-emerald-900 dark:from-emerald-950 dark:via-zinc-900 dark:to-sky-950">
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="flex min-w-0 flex-1 basis-72 items-center gap-4">
+            <Mascot
+              mood={s.solvedCount === 0 ? "feliz" : streak.activeToday ? "comemorando" : "feliz"}
+              size={96}
+              className="hidden shrink-0 sm:block"
+            />
+            <div className="min-w-0">
+              <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                Lógica de programação
+              </p>
+              <h1 className="mt-1 text-3xl font-bold tracking-tight">
+                {s.solvedCount === 0
+                  ? `Bem-vindo${firstName ? `, ${firstName}` : ""}!`
+                  : `Olá${firstName ? `, ${firstName}` : ""}!`}
+              </h1>
+              <p className="mt-1 text-zinc-600 dark:text-zinc-400">
+                {s.upNext
+                  ? s.solvedCount === 0
+                    ? "Resolva desafios em JavaScript, ganhe XP e conquiste medalhas."
+                    : "Continue de onde você parou."
+                  : s.published.length > 0
+                    ? "Você concluiu todos os exercícios publicados. Parabéns!"
+                    : "Ainda não há exercícios publicados."}
+              </p>
+              {s.upNext && (
+                <>
+                  {nextLesson && (
+                    <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+                      Próxima lição: <strong>{nextLesson.title}</strong>
+                    </p>
+                  )}
+                  <Link
+                    href={`/exercicio/${s.upNext.id}`}
+                    className={`mt-3 ${primaryButton}`}
+                  >
+                    {s.solvedCount === 0 ? "Começar" : "Continuar"}:{" "}
+                    {s.upNext.title}
+                    <span aria-hidden>→</span>
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
 
           <div className="grid min-w-56 flex-1 basis-56 gap-4">
-            <div>
+            <div className="rounded-2xl bg-white/80 p-3 dark:bg-zinc-900/70">
               <div className="flex items-baseline justify-between">
-                <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                  Nível {level}
+                <span className="text-sm font-semibold">
+                  <span aria-hidden>⚡ </span>Nível {level}
                 </span>
                 <span className="text-sm font-medium">
                   {xp - floor}/{next - floor} XP
@@ -88,7 +96,7 @@ function DashboardContent() {
                 <ProgressBar value={levelPct} label="Progresso do nível" />
               </div>
             </div>
-            <div>
+            <div className="rounded-2xl bg-white/80 p-3 dark:bg-zinc-900/70">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-zinc-600 dark:text-zinc-400">
                   Exercícios resolvidos
@@ -105,9 +113,9 @@ function DashboardContent() {
               </div>
             </div>
             {streak.available && (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                <span aria-hidden>🔥 </span>
-                <strong className="text-foreground">{streak.current}</strong>{" "}
+              <p className="rounded-2xl bg-orange-100 px-3 py-2 text-sm text-orange-950 dark:bg-orange-950 dark:text-orange-100">
+                <span aria-hidden className={streak.current > 0 ? "" : "grayscale"}>🔥 </span>
+                <strong>{streak.current}</strong>{" "}
                 {streak.current === 1 ? "dia seguido" : "dias seguidos"}
                 {streak.activeToday
                   ? " · você já praticou hoje"

@@ -39,24 +39,45 @@ export default function OrderBody({
   const rows = useRef(new Map<string, HTMLLIElement>());
   const [dragging, setDragging] = useState<string | null>(null);
 
-  /** Arrastar com mouse ou toque: a peça segue o ponteiro e a lista se reorganiza ao vivo. */
-  function dragMove(e: React.PointerEvent, text: string) {
-    if (dragging !== text) return;
-    const others = order
-      .filter((t) => t !== text)
-      .map((t) => rows.current.get(t)?.getBoundingClientRect());
-    if (others.some((r) => !r)) return;
-    // posição de destino = quantos dos outros passos estão acima do ponteiro
-    const target = others.filter(
-      (r) => r && e.clientY > r.top + r.height / 2,
-    ).length;
-    const from = order.indexOf(text);
-    if (target === from) return;
-    const next = order.filter((t) => t !== text);
-    next.splice(target, 0, text);
-    onChange(next);
-    setAnnounce(`"${text}" agora na posição ${target + 1} de ${order.length}.`);
-  }
+  const latest = useRef({ order, onChange });
+  useEffect(() => {
+    latest.current = { order, onChange };
+  });
+
+  /**
+   * Arrastar com mouse ou toque: a lista se reorganiza ao vivo. Os eventos são ouvidos na janela
+   * (e não no elemento arrastado) porque o React move o item no DOM a cada troca de posição, e o
+   * navegador solta o ponteiro de um elemento que é removido e reinserido.
+   */
+  useEffect(() => {
+    if (!dragging) return;
+    const text = dragging;
+    function move(e: PointerEvent) {
+      const { order: cur, onChange: change } = latest.current;
+      const others = cur
+        .filter((t) => t !== text)
+        .map((t) => rows.current.get(t)?.getBoundingClientRect());
+      if (others.some((r) => !r)) return;
+      // posição de destino = quantos dos outros passos estão acima do ponteiro
+      const target = others.filter(
+        (r) => r && e.clientY > r.top + r.height / 2,
+      ).length;
+      if (target === cur.indexOf(text)) return;
+      const next = cur.filter((t) => t !== text);
+      next.splice(target, 0, text);
+      change(next);
+      setAnnounce(`"${text}" agora na posição ${target + 1} de ${cur.length}.`);
+    }
+    const stop = () => setDragging(null);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", stop);
+      window.removeEventListener("pointercancel", stop);
+    };
+  }, [dragging]);
 
   // devolve o foco ao botão do passo que acabou de ser movido
   useEffect(() => {
@@ -111,12 +132,9 @@ export default function OrderBody({
               title="Arraste para mover"
               onPointerDown={(e) => {
                 if (disabled || e.button > 0) return;
-                e.currentTarget.setPointerCapture(e.pointerId);
+                e.preventDefault();
                 setDragging(text);
               }}
-              onPointerMove={(e) => dragMove(e, text)}
-              onPointerUp={() => setDragging(null)}
-              onPointerCancel={() => setDragging(null)}
               style={{ touchAction: "none" }}
               className="flex h-10 w-7 shrink-0 cursor-grab select-none items-center justify-center rounded-lg text-xl leading-none text-zinc-400 hover:bg-zinc-100 active:cursor-grabbing dark:hover:bg-zinc-800"
             >

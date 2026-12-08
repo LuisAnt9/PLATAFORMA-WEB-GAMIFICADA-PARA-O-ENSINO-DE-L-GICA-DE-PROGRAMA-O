@@ -107,6 +107,12 @@ const runCode=async p=>{ await p.locator(".cm-content").first().focus(); await p
     await p.mouse.move(b.x+b.width/2,topo.y+2,{steps:12}); await p.mouse.up();
     const depoisArrastar=await ordem();
     ok("arrastar a alça move o passo e reordena a lista", depoisArrastar[0]===antes.at(-1) && depoisArrastar.length===4 && [...depoisArrastar].sort().join()===[...antes].sort().join());
+    // desfaz o arrasto (o primeiro volta para o fim), para o teste seguinte partir da ordem anterior
+    const a2=p.locator("ol >> li").first().locator("span[title='Arraste para mover']");
+    const b2=await a2.boundingBox(), fim=await p.locator("ol >> li").last().boundingBox();
+    await p.mouse.move(b2.x+b2.width/2,b2.y+b2.height/2); await p.mouse.down();
+    await p.mouse.move(b2.x+b2.width/2,fim.y+fim.height-2,{steps:12}); await p.mouse.up();
+    ok("arrastar de volta restaura a ordem anterior", (await ordem()).join()===antes.join());
   }
   // tenta verificar na ordem atual (errada) com o teclado
   await p.getByRole("button",{name:"Verificar ordem"}).focus(); await p.keyboard.press("Enter");

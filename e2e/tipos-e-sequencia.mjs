@@ -81,11 +81,11 @@ const headerStreak=async p=>(await p.locator("header [aria-label^='Sequência']"
   await peca("else").click();
   ok("tocar na peça encaixa na primeira lacuna vazia e a peça fica usada", (await lac(0).innerText()).trim()==="else" && await peca("else").isDisabled());
   await lac(0).click();
-  ok("tocar na lacuna preenchida devolve a peça ao banco", (await lac(0).innerText()).trim()==="" && await peca("else").isEnabled());
+  ok("tocar na lacuna preenchida devolve a peça ao banco", (await lac(0).getAttribute("aria-label")).includes("vazia") && await peca("else").isEnabled());
   const box=await peca("else").boundingBox(), alvo=await lac(1).boundingBox();
   await p.mouse.move(box.x+box.width/2,box.y+box.height/2); await p.mouse.down();
   await p.mouse.move(alvo.x+alvo.width/2,alvo.y+alvo.height/2,{steps:8}); await p.mouse.up();
-  ok("arrastar a peça até a lacuna 2 encaixa nela", (await lac(1).innerText()).trim()==="else" && (await lac(0).innerText()).trim()==="");
+  ok("arrastar a peça até a lacuna 2 encaixa nela", (await lac(1).innerText()).trim()==="else" && (await lac(0).getAttribute("aria-label")).includes("vazia"));
   await p.click("button:has-text('Digitar em vez de arrastar')");
   await p.waitForSelector("input[aria-label='Lacuna 1']");
   ok("no modo digitar, as lacunas são campos e mantêm o que já foi colocado", await p.locator("input[aria-label^='Lacuna']").count()===2 && (await p.locator("input[aria-label='Lacuna 2']").inputValue())==="else");

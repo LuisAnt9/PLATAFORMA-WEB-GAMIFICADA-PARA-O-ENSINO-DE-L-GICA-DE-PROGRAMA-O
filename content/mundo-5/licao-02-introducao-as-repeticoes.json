@@ -199,6 +199,30 @@
       "correta": 2,
       "dica": "Anote x a cada volta: i = 0, 1 e 2.",
       "explicacao": "O laço executa 3 vezes (i = 0, 1, 2): x vai de 2 para 4, depois 8 e por fim 16."
+    },
+    {
+      "id": "m5-ligue-lacos",
+      "tipo": "lacuna",
+      "titulo": "Ligue cada comando ao seu papel",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m5-introducao", "peso": 2 },
+        { "id": "m5-for", "peso": 1 },
+        { "id": "m5-while", "peso": 1 }
+      ],
+      "enunciado": "Arraste cada descrição até o comando certo.",
+      "modelo": "for          →  {{1}}\nwhile        →  {{2}}\ndo...while   →  {{3}}\nbreak        →  {{4}}\ncontinue     →  {{5}}",
+      "lacunas": [
+        { "respostas": ["repete N vezes"] },
+        { "respostas": ["repete enquanto verdadeiro"] },
+        { "respostas": ["executa antes de testar"] },
+        { "respostas": ["sai do laço"] },
+        { "respostas": ["pula para a próxima volta"] }
+      ],
+      "dica": "Dois deles controlam o laço por dentro (break e continue).",
+      "explicacao": "for repete um número conhecido de vezes; while testa antes; do...while executa uma vez antes de testar; break encerra o laço; continue pula para a próxima volta."
     }
   ]
 }

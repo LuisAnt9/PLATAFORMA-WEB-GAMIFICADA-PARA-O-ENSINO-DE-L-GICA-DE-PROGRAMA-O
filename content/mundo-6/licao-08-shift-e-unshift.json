@@ -218,6 +218,31 @@
       ],
       "dica": "A cada volta, shift retira um elemento; guarde-o no array novo.",
       "comentario": "Um laço repete até n vezes (ou até esvaziar): shift retira o primeiro e push o guarda no resultado."
+    },
+    {
+      "id": "m6-ligue-metodos",
+      "tipo": "lacuna",
+      "titulo": "Ligue cada método ao que faz",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m6-push", "peso": 2 },
+        { "id": "m6-pop", "peso": 2 },
+        { "id": "m6-shift-unshift", "peso": 2 },
+        { "id": "m6-length", "peso": 1 }
+      ],
+      "enunciado": "Arraste cada descrição até o método ou propriedade certa.",
+      "modelo": "push      →  {{1}}\npop       →  {{2}}\nshift     →  {{3}}\nunshift   →  {{4}}\nlength    →  {{5}}",
+      "lacunas": [
+        { "respostas": ["adiciona no final"] },
+        { "respostas": ["remove do final"] },
+        { "respostas": ["remove do início"] },
+        { "respostas": ["adiciona no início"] },
+        { "respostas": ["quantidade de itens"] }
+      ],
+      "dica": "pop e push mexem no final; shift e unshift mexem no início.",
+      "explicacao": "push adiciona no fim; pop remove do fim; shift remove do início; unshift adiciona no início; length diz quantos itens há."
     }
   ]
 }

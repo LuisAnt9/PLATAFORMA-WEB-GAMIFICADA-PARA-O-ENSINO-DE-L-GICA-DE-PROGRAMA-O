@@ -6,6 +6,7 @@ import {
   buildPublishSql,
   loadContent,
   splitImportSql,
+  validateContent,
 } from "../../scripts/content-lib.mjs";
 import { createDb } from "./helpers";
 
@@ -585,10 +586,10 @@ describe("Mundo 2 (E5): importação, rascunho e publicação", () => {
       `select e.* from public.exercises e where e.module_id in (${lista}) order by e.id`,
     );
 
-  it("importa as 14 lições e os 99 exercícios, todos como rascunho e com conceitos", async () => {
+  it("importa as 14 lições e os 104 exercícios, todos como rascunho e com conceitos", async () => {
     await db.exec(buildImportSql(content()));
     const ex = await doMundo2();
-    expect(ex).toHaveLength(99);
+    expect(ex).toHaveLength(104);
     expect(ex.every((e) => e.published === false)).toBe(true);
     const sem = await rows(
       `select e.id from public.exercises e where e.module_id in (${lista}) and not exists (select 1 from public.exercise_concepts c where c.exercise_id = e.id)`,
@@ -648,10 +649,10 @@ describe("Mundo 3 (E6): importação, rascunho e publicação", () => {
       `select e.* from public.exercises e where e.module_id in (${lista}) order by e.id`,
     );
 
-  it("importa as 7 lições e os 54 exercícios, todos como rascunho e com conceitos", async () => {
+  it("importa as 7 lições e os 59 exercícios, todos como rascunho e com conceitos", async () => {
     await db.exec(buildImportSql(content()));
     const ex = await doMundo3();
-    expect(ex).toHaveLength(54);
+    expect(ex).toHaveLength(59);
     expect(ex.every((e) => e.published === false)).toBe(true);
     const sem = await rows(
       `select e.id from public.exercises e where e.module_id in (${lista}) and not exists (select 1 from public.exercise_concepts c where c.exercise_id = e.id)`,
@@ -710,10 +711,10 @@ describe("Mundo 4 (E7): importação, rascunho, publicação e lição complemen
       `select e.* from public.exercises e where e.module_id in (${lista}) order by e.id`,
     );
 
-  it("importa as 10 lições e os 72 exercícios, todos como rascunho e com conceitos", async () => {
+  it("importa as 10 lições e os 77 exercícios, todos como rascunho e com conceitos", async () => {
     await db.exec(buildImportSql(content()));
     const ex = await doMundo4();
-    expect(ex).toHaveLength(72);
+    expect(ex).toHaveLength(77);
     expect(ex.every((e) => e.published === false)).toBe(true);
     const sem = await rows(
       `select e.id from public.exercises e where e.module_id in (${lista}) and not exists (select 1 from public.exercise_concepts c where c.exercise_id = e.id)`,
@@ -772,10 +773,10 @@ describe("Mundo 5 (E12): importação, rascunho e publicação", () => {
       `select e.* from public.exercises e where e.module_id in (${lista}) order by e.id`,
     );
 
-  it("importa as 10 lições e os 86 exercícios, todos como rascunho e com conceitos", async () => {
+  it("importa as 10 lições e os 91 exercícios, todos como rascunho e com conceitos", async () => {
     await db.exec(buildImportSql(content()));
     const ex = await doMundo5();
-    expect(ex).toHaveLength(86);
+    expect(ex).toHaveLength(91);
     expect(ex.every((e) => e.published === false)).toBe(true);
     const sem = await rows(
       `select e.id from public.exercises e where e.module_id in (${lista}) and not exists (select 1 from public.exercise_concepts c where c.exercise_id = e.id)`,
@@ -827,10 +828,10 @@ describe("Mundo 6 (E13): importação, rascunho e publicação", () => {
       `select e.* from public.exercises e where e.module_id in (${lista}) order by e.id`,
     );
 
-  it("importa as 13 lições e os 107 exercícios, todos como rascunho e com conceitos", async () => {
+  it("importa as 13 lições e os 112 exercícios, todos como rascunho e com conceitos", async () => {
     await db.exec(buildImportSql(content()));
     const ex = await doMundo6();
-    expect(ex).toHaveLength(107);
+    expect(ex).toHaveLength(112);
     expect(ex.every((e) => e.published === false)).toBe(true);
     const sem = await rows(
       `select e.id from public.exercises e where e.module_id in (${lista}) and not exists (select 1 from public.exercise_concepts c where c.exercise_id = e.id)`,
@@ -882,10 +883,10 @@ describe("Mundo 7 (E14): importação, rascunho e publicação", () => {
       `select e.* from public.exercises e where e.module_id in (${lista}) order by e.id`,
     );
 
-  it("importa as 11 lições e os 89 exercícios, todos como rascunho e com conceitos", async () => {
+  it("importa as 11 lições e os 94 exercícios, todos como rascunho e com conceitos", async () => {
     await db.exec(buildImportSql(content()));
     const ex = await doMundo7();
-    expect(ex).toHaveLength(89);
+    expect(ex).toHaveLength(94);
     expect(ex.every((e) => e.published === false)).toBe(true);
     const sem = await rows(
       `select e.id from public.exercises e where e.module_id in (${lista}) and not exists (select 1 from public.exercise_concepts c where c.exercise_id = e.id)`,
@@ -958,4 +959,46 @@ describe("importação em 4 partes (para colar no SQL Editor)", () => {
       expect(f.endsWith(p), `parte ${i + 1} desatualizada: rode npm run content:build`).toBe(true);
     });
   }, 60_000);
+});
+
+describe("Atividades sem código (lacunas de ligar e de acompanhar valores)", () => {
+  const dados = content();
+
+  it("cada mundo de 2 a 7 ganhou 5 atividades de lacuna, todas como rascunho", () => {
+    for (let m = 2; m <= 7; m++) {
+      const novos = dados.lessons
+        .filter(({ data }) => data.mundo === `mundo-${m}`)
+        .flatMap(({ data }) => data.exercicios)
+        .filter((e) => /^m\d-(ligue|rastreie)-/.test(e.id));
+      expect(novos, `mundo ${m}`).toHaveLength(5);
+      expect(novos.every((e) => e.tipo === "lacuna" && e.publicado === false)).toBe(true);
+    }
+  });
+
+  it("as respostas cabem como peça do banco (até 28 caracteres) e os distratores não repetem respostas", () => {
+    const novos = dados.lessons
+      .flatMap(({ data }) => data.exercicios)
+      .filter((e) => /^m\d-(ligue|rastreie)-/.test(e.id));
+    for (const e of novos) {
+      const aceitas = new Set(e.lacunas.flatMap((l) => l.respostas));
+      for (const a of aceitas) expect(a.length, e.id).toBeLessThanOrEqual(28);
+      for (const d of e.distratores ?? []) expect(aceitas.has(d), e.id).toBe(false);
+    }
+  });
+
+  it("o validador recusa distrator igual a uma resposta aceita ou muito longo", { timeout: 60000 }, () => {
+    const base = {
+      id: "x-teste", tipo: "lacuna", titulo: "t", dificuldade: "facil", publicado: false, posicao: 1,
+      conceitos: [{ id: "m2-string", peso: 1 }], enunciado: "e", modelo: "{{1}}", lacunas: [{ respostas: ["a"] }],
+    };
+    const roda = (extra) => {
+      const c = content();
+      const l = c.lessons.find(({ data }) => data.mundo === "mundo-2");
+      l.data.exercicios.push({ ...base, ...extra });
+      return validateContent(c).errors;
+    };
+    expect(roda({ distratores: ["b"] })).toEqual([]);
+    expect(roda({ distratores: ["a"] }).join(" ")).toContain("resposta aceita");
+    expect(roda({ distratores: ["x".repeat(30)] }).join(" ")).toContain("distratores");
+  });
 });

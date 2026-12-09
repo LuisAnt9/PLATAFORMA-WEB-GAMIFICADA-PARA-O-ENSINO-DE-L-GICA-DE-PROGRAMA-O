@@ -235,6 +235,28 @@
       "correta": 0,
       "dica": "O && vem antes do ||, e os parênteses mudam o agrupamento.",
       "explicacao": "Linha 1: (false && false) || true é true. Linha 2: false && (...) é false. Linha 3: !(false) é true, e true || (...) é true."
+    },
+    {
+      "id": "m3-rastreie-precedencia",
+      "tipo": "lacuna",
+      "titulo": "Quem é calculado primeiro?",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 10,
+      "conceitos": [
+        { "id": "m3-precedencia", "peso": 3 }
+      ],
+      "enunciado": "Calcule cada expressão respeitando a ordem dos operadores.",
+      "modelo": "2 + 3 * 4       →  {{1}}\n(2 + 3) * 4     →  {{2}}\n10 - 6 / 2      →  {{3}}\n2 ** 3 * 2      →  {{4}}",
+      "lacunas": [
+        { "respostas": ["14"] },
+        { "respostas": ["20"] },
+        { "respostas": ["7"] },
+        { "respostas": ["16"] }
+      ],
+      "distratores": ["10"],
+      "dica": "Parênteses primeiro, depois **, depois * e /, e por último + e -.",
+      "explicacao": "2 + 12 = 14; 5 * 4 = 20; 10 - 3 = 7; 8 * 2 = 16."
     }
   ]
 }

@@ -201,6 +201,32 @@
       "correta": 2,
       "dica": "O primeiro argumento (y) vai para a; o segundo (x) vai para b.",
       "explicacao": "f(y, x) envia 2 e 5: a vale 2, b vale 5 e 2 - 5 = -3."
+    },
+    {
+      "id": "m7-ligue-conceitos",
+      "tipo": "lacuna",
+      "titulo": "Ligue cada termo ao seu significado",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m7-parametros", "peso": 2 },
+        { "id": "m7-argumentos", "peso": 2 },
+        { "id": "m7-chamada", "peso": 1 },
+        { "id": "m7-return", "peso": 1 },
+        { "id": "m7-escopo-local", "peso": 1 }
+      ],
+      "enunciado": "Arraste cada descrição até o termo certo.",
+      "modelo": "parâmetro      →  {{1}}\nargumento      →  {{2}}\nchamada        →  {{3}}\nreturn         →  {{4}}\nescopo local   →  {{5}}",
+      "lacunas": [
+        { "respostas": ["nome na definição da função"] },
+        { "respostas": ["valor passado na chamada"] },
+        { "respostas": ["executa a função"] },
+        { "respostas": ["devolve um resultado"] },
+        { "respostas": ["só existe dentro da função"] }
+      ],
+      "dica": "Parâmetro é o nome na definição; argumento é o valor de verdade enviado.",
+      "explicacao": "O parâmetro é o nome que a função usa; o argumento é o valor enviado na chamada; chamar executa a função; return devolve um resultado; variáveis locais só existem dentro da função."
     }
   ]
 }

@@ -220,6 +220,27 @@
       "correta": 3,
       "dica": "Textos são comparados letra por letra; e o computador guarda decimais de forma aproximada.",
       "explicacao": "10 < 9 é false (números). Já \"10\" < \"9\" compara textos: o \"1\" vem antes do \"9\", então é true. E 0.1 + 0.2 vale 0.30000000000000004, diferente de 0.3: false."
+    },
+    {
+      "id": "m3-ligue-relacionais",
+      "tipo": "lacuna",
+      "titulo": "Verdadeiro ou falso?",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 10,
+      "conceitos": [
+        { "id": "m3-relacionais", "peso": 3 }
+      ],
+      "enunciado": "Arraste true ou false para o resultado de cada comparação.",
+      "modelo": "5 > 3          →  {{1}}\n5 === \"5\"      →  {{2}}\n4 <= 4         →  {{3}}\n7 !== 7        →  {{4}}",
+      "lacunas": [
+        { "respostas": ["true"] },
+        { "respostas": ["false"] },
+        { "respostas": ["true"] },
+        { "respostas": ["false"] }
+      ],
+      "dica": "=== compara valor e tipo: o número 5 não é igual ao texto \"5\".",
+      "explicacao": "5 > 3 é true; 5 === \"5\" é false (tipos diferentes); 4 <= 4 é true; 7 !== 7 é false."
     }
   ]
 }

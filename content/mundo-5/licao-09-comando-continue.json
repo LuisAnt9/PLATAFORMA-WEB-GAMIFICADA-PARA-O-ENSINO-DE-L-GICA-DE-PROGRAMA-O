@@ -227,6 +227,26 @@
       "correta": 3,
       "dica": "O continue \"pula\" o restante da volta.",
       "explicacao": "O continue interrompe a volta atual: o que está depois dele é ignorado só nessa volta, e o laço continua."
+    },
+    {
+      "id": "m5-rastreie-break-continue",
+      "tipo": "lacuna",
+      "titulo": "break e continue juntos",
+      "dificuldade": "dificil",
+      "publicado": false,
+      "posicao": 10,
+      "conceitos": [
+        { "id": "m5-break", "peso": 2 },
+        { "id": "m5-continue", "peso": 3 }
+      ],
+      "enunciado": "Acompanhe as voltas: o continue pula o resto da volta e o break encerra o laço.",
+      "modelo": "let s = 0;\nfor (let i = 1; i <= 6; i++) {\n  if (i === 5) break;\n  if (i % 2 === 0) continue;\n  s += i;\n}\n\ns vale {{1}}",
+      "lacunas": [
+        { "respostas": ["4"] }
+      ],
+      "distratores": ["9", "12", "1"],
+      "dica": "Os pares são pulados; ao chegar no 5 o laço termina antes de somar.",
+      "explicacao": "i = 1 soma 1; i = 2 é pulado; i = 3 soma 3 (total 4); i = 4 é pulado; i = 5 encerra o laço. s = 4."
     }
   ]
 }

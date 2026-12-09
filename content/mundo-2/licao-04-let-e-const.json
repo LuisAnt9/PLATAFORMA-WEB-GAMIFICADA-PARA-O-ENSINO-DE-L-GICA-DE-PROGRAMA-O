@@ -192,6 +192,26 @@
       "correta": 0,
       "dica": "Teste cada dupla: const não muda, e uma variável só é declarada uma vez.",
       "explicacao": "let total; cria a variável e total = 5; guarda o valor. As outras duplas alteram uma const, declaram uma const sem valor ou repetem a declaração."
+    },
+    {
+      "id": "m2-ligue-let-const",
+      "tipo": "lacuna",
+      "titulo": "Ligue let e const ao que fazem",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 8,
+      "conceitos": [
+        { "id": "m2-let-const", "peso": 3 }
+      ],
+      "enunciado": "Arraste cada descrição até a palavra-chave certa.",
+      "modelo": "let    →  {{1}}\nconst  →  {{2}}",
+      "lacunas": [
+        { "respostas": ["pode mudar de valor"] },
+        { "respostas": ["não pode ser reatribuída"] }
+      ],
+      "distratores": ["só guarda texto", "apaga o programa"],
+      "dica": "Pense no que acontece se você tentar escrever x = 10 depois da declaração.",
+      "explicacao": "let cria uma variável cujo valor pode mudar. const cria uma constante: depois de receber um valor, não aceita outro."
     }
   ]
 }

@@ -237,6 +237,27 @@
       "correta": 1,
       "dica": "Dentro de f, n é o parâmetro. Fora, n é a global.",
       "explicacao": "O parâmetro n recebe 1 e vira 2; isso não toca na global. A função devolve 2 e a global continua valendo 10."
+    },
+    {
+      "id": "m7-rastreie-escopo",
+      "tipo": "lacuna",
+      "titulo": "Qual x vale aqui?",
+      "dificuldade": "dificil",
+      "publicado": false,
+      "posicao": 10,
+      "conceitos": [
+        { "id": "m7-escopo-local", "peso": 3 },
+        { "id": "m7-escopo-global", "peso": 2 }
+      ],
+      "enunciado": "A variável x de dentro da função e a de fora são variáveis diferentes.",
+      "modelo": "let x = 1;\nfunction f() {\n  let x = 5;\n  return x;\n}\nlet a = f();\n\na vale {{1}} e o x de fora vale {{2}}.",
+      "lacunas": [
+        { "respostas": ["5"] },
+        { "respostas": ["1"] }
+      ],
+      "distratores": ["6", "0"],
+      "dica": "A função usa o x dela (local). O x de fora não é alterado.",
+      "explicacao": "f() devolve o x local, 5. O x de fora continua valendo 1, porque é outra variável."
     }
   ]
 }

@@ -256,6 +256,27 @@
       ],
       "dica": "Para multiplicar, o acumulador deve começar em 1, não em 0.",
       "comentario": "O resultado começa em 1 e é multiplicado por cada valor de 1 até n. Para n = 0 o laço não executa e o resultado continua 1."
+    },
+    {
+      "id": "m5-rastreie-for",
+      "tipo": "lacuna",
+      "titulo": "Some dentro do for",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 11,
+      "conceitos": [
+        { "id": "m5-for", "peso": 3 },
+        { "id": "m5-acumuladores", "peso": 1 }
+      ],
+      "enunciado": "Acompanhe o laço e preencha o resultado.",
+      "modelo": "let soma = 0;\nfor (let i = 1; i <= 4; i++) {\n  soma += i;\n}\n\nsoma vale {{1}} e o laço roda {{2}} vezes.",
+      "lacunas": [
+        { "respostas": ["10"] },
+        { "respostas": ["4"] }
+      ],
+      "distratores": ["9", "5"],
+      "dica": "i vale 1, 2, 3 e 4. Some todos eles.",
+      "explicacao": "1 + 2 + 3 + 4 = 10. O laço roda 4 vezes (i de 1 até 4)."
     }
   ]
 }

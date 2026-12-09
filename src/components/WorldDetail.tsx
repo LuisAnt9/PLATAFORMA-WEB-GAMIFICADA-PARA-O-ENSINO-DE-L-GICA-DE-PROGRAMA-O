@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePageTitle } from "@/lib/use-page-title";
+import { questForPosition, questProgress } from "@/lib/story";
 import { buildTrail, type NodeStatus } from "@/lib/trail";
 import { themeForPosition } from "@/lib/world-theme";
 import { CatalogGate } from "./CatalogProvider";
@@ -59,6 +60,8 @@ function Content({ id }: { id: string }) {
         : ` C ${cx(trail[i - 1].x)} ${cy(i - 1) + ROW / 2}, ${cx(n.x)} ${cy(i) - ROW / 2}, ${cx(n.x)} ${cy(i)}`;
   });
   const reached = trail.filter((n) => n.status === "concluida").length;
+  const quest = questForPosition(w.world.position);
+  const qp = questProgress(w.lessons, (id) => s.states[id]?.complete ?? false);
 
   return (
     <div className="space-y-6">
@@ -87,19 +90,52 @@ function Content({ id }: { id: string }) {
           <Mascot mood={mood} size={84} className="shrink-0" />
         </div>
       </header>
-      {currentLesson && (
-        <p
-          className="rounded-2xl px-4 py-3 text-sm"
-          style={{ backgroundColor: `${theme.accent}18` }}
-        >
-          <strong>Bit:</strong> sua próxima parada é <strong>{currentLesson.title}</strong>. Vamos lá!
-        </p>
-      )}
-      {finished && (
-        <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm dark:bg-emerald-950">
-          <strong>Bit:</strong> você concluiu todas as lições deste mundo. Parabéns!
-        </p>
-      )}
+      <section
+        aria-labelledby="missao-do-mundo"
+        className="rounded-2xl border-2 p-4"
+        style={{ borderColor: `${theme.accent}66`, backgroundColor: `${theme.accent}12` }}
+      >
+        <h2 id="missao-do-mundo" className="font-bold">
+          <span aria-hidden>🎯 </span>Missão: {quest.title}
+        </h2>
+        <p className="mt-1 text-sm">{quest.premise}</p>
+        {qp.total > 0 && (
+          <>
+            <ul
+              aria-label={`${qp.got} de ${qp.total} ${quest.pieces}`}
+              className="mt-3 flex flex-wrap gap-1.5"
+            >
+              {qp.pieces.map((got, i) => (
+                <li
+                  key={i}
+                  aria-hidden
+                  className={`flex h-7 w-7 items-center justify-center rounded-lg border-b-4 text-sm font-bold ${
+                    got
+                      ? "border-amber-600 bg-amber-400 text-white"
+                      : "border-zinc-300 bg-zinc-100 text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-600"
+                  }`}
+                >
+                  {got ? "★" : i + 1}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-1.5 text-xs text-zinc-700 dark:text-zinc-300">
+              {qp.got}/{qp.total} {quest.pieces}
+            </p>
+          </>
+        )}
+        {qp.finished && (
+          <p className="mt-3 rounded-xl bg-emerald-100 p-3 text-sm font-medium text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100">
+            <strong>Bit:</strong> {quest.victory}
+          </p>
+        )}
+        {!qp.finished && currentLesson && (
+          <p className="mt-3 text-sm">
+            <strong>Bit:</strong> sua próxima parada é{" "}
+            <strong>{currentLesson.title}</strong>. Vamos lá!
+          </p>
+        )}
+      </section>
       <ModeSwitch />
       {w.lessons.length === 0 ? (
         <p className="text-zinc-600 dark:text-zinc-400">

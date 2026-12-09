@@ -226,6 +226,26 @@
       "correta": 2,
       "dica": "Anote a: 1, 2, 4, 8, 16... e continue até a condição ficar falsa.",
       "explicacao": "a vale 1, 2, 4, 8 e 16 (todos < 20), e a próxima volta o torna 32. Como 32 < 20 é falso, o laço termina e mostra 32."
+    },
+    {
+      "id": "m5-rastreie-while",
+      "tipo": "lacuna",
+      "titulo": "Multiplique dentro do while",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 10,
+      "conceitos": [
+        { "id": "m5-while", "peso": 3 }
+      ],
+      "enunciado": "Acompanhe n e r a cada volta do while.",
+      "modelo": "let n = 3;\nlet r = 1;\nwhile (n > 0) {\n  r *= n;\n  n--;\n}\n\nNo final, r vale {{1}} e n vale {{2}}.",
+      "lacunas": [
+        { "respostas": ["6"] },
+        { "respostas": ["0"] }
+      ],
+      "distratores": ["3", "9"],
+      "dica": "Volta 1: r = 1 * 3 e n = 2. Continue até n deixar de ser maior que 0.",
+      "explicacao": "r = 1 × 3 × 2 × 1 = 6, e o laço termina quando n chega a 0."
     }
   ]
 }

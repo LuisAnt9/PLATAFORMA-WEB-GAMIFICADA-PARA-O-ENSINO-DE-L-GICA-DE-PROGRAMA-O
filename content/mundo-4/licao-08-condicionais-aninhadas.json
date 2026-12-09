@@ -201,6 +201,25 @@
       "correta": 1,
       "dica": "Siga os blocos de fora para dentro, anotando a resposta de cada condição.",
       "explicacao": "x > 0 é verdadeiro; y > 20 é falso, então vai para o else; dentro dele, x < y (5 < 10) é verdadeiro: B."
+    },
+    {
+      "id": "m4-rastreie-aninhadas",
+      "tipo": "lacuna",
+      "titulo": "Decisões dentro de decisões",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m4-aninhadas", "peso": 3 }
+      ],
+      "enunciado": "Siga os dois níveis de decisão e diga o valor de r.",
+      "modelo": "let idade = 17;\nlet temAutorizacao = true;\nlet r;\nif (idade >= 18) {\n  r = \"entra\";\n} else {\n  if (temAutorizacao) {\n    r = \"entra com responsável\";\n  } else {\n    r = \"não entra\";\n  }\n}\n\nr vale {{1}}",
+      "lacunas": [
+        { "respostas": ["entra com responsável"] }
+      ],
+      "distratores": ["entra", "não entra"],
+      "dica": "Primeiro veja a idade. Só depois de cair no else, veja a autorização.",
+      "explicacao": "17 >= 18 é falso, então vai para o else; lá, temAutorizacao é verdadeiro, e r recebe \"entra com responsável\"."
     }
   ]
 }

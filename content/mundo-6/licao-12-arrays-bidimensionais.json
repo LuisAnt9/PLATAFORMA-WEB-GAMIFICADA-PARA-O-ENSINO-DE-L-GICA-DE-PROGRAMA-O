@@ -322,6 +322,29 @@
       ],
       "dica": "Percorra as linhas e pegue o elemento j de cada uma.",
       "comentario": "Um laço visita cada linha i e adiciona m[i][j] ao resultado com push."
+    },
+    {
+      "id": "m6-rastreie-matriz",
+      "tipo": "lacuna",
+      "titulo": "Linhas e colunas da matriz",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 11,
+      "conceitos": [
+        { "id": "m6-bidimensionais", "peso": 3 },
+        { "id": "m6-introducao-matrizes", "peso": 1 }
+      ],
+      "enunciado": "Lembre que o primeiro índice escolhe a linha e o segundo escolhe a coluna.",
+      "modelo": "let m = [[1, 2, 3], [4, 5, 6]];\n\nm[0][1]     →  {{1}}\nm[1][2]     →  {{2}}\nm.length    →  {{3}}\nm[1].length →  {{4}}",
+      "lacunas": [
+        { "respostas": ["2"] },
+        { "respostas": ["6"] },
+        { "respostas": ["2"] },
+        { "respostas": ["3"] }
+      ],
+      "distratores": ["4", "5"],
+      "dica": "m.length conta as linhas; m[1].length conta as colunas da linha 1.",
+      "explicacao": "m[0][1] é 2 (linha 0, coluna 1); m[1][2] é 6; a matriz tem 2 linhas e cada linha tem 3 colunas."
     }
   ]
 }

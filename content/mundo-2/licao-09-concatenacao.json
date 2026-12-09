@@ -185,6 +185,25 @@
       ],
       "dica": "Junte nome, um texto com um espaço e sobrenome.",
       "comentario": "Concatenamos três partes: o nome, o espaço (\" \") e o sobrenome."
+    },
+    {
+      "id": "m2-rastreie-concatenacao",
+      "tipo": "lacuna",
+      "titulo": "Qual texto é formado?",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m2-concatenacao", "peso": 3 }
+      ],
+      "enunciado": "Execute o código e escreva o texto que a variável saudacao guarda (sem as aspas).",
+      "modelo": "let nome = \"Ana\";\nlet saudacao = \"Oi, \" + nome;\n\nsaudacao vale: {{1}}",
+      "lacunas": [
+        { "respostas": ["Oi, Ana"] }
+      ],
+      "distratores": ["Oi,Ana", "Oi, nome", "Ana Oi,"],
+      "dica": "O + junta os textos na ordem em que aparecem. Repare no espaço depois da vírgula.",
+      "explicacao": "\"Oi, \" + nome junta os dois textos: \"Oi, \" e \"Ana\", formando \"Oi, Ana\"."
     }
   ]
 }

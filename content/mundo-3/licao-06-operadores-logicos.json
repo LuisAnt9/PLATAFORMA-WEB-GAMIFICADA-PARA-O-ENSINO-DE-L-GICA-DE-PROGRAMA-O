@@ -268,6 +268,26 @@
       "correta": 1,
       "dica": "O && é resolvido antes do ||, e os parênteses mudam essa ordem.",
       "explicacao": "Linha 1: b && c é false, então a || false é true. Linha 2: (a || b) é true, e true && c é false. Linha 3: !a é false, e false || b é false. Linha 4: (a || b) é true e o ! inverte para false."
+    },
+    {
+      "id": "m3-rastreie-logicos",
+      "tipo": "lacuna",
+      "titulo": "Combine condições",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 11,
+      "conceitos": [
+        { "id": "m3-logicos", "peso": 3 }
+      ],
+      "enunciado": "Avalie cada expressão com os valores dados.",
+      "modelo": "let idade = 20;\nlet temCarteira = false;\n\nidade >= 18 && temCarteira   vale {{1}}\nidade >= 18 || temCarteira   vale {{2}}\n!temCarteira                 vale {{3}}",
+      "lacunas": [
+        { "respostas": ["false"] },
+        { "respostas": ["true"] },
+        { "respostas": ["true"] }
+      ],
+      "dica": "&& só é verdadeiro se os dois lados forem; || basta um; ! inverte.",
+      "explicacao": "true && false = false; true || false = true; !false = true."
     }
   ]
 }

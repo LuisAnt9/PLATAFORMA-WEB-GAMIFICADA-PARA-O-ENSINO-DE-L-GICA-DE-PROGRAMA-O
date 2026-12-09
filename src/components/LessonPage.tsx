@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { DIFFICULTY_LABEL, KIND_LABEL, baseXp } from "@/lib/catalog";
+import { pieceNumber, questForPosition, questProgress } from "@/lib/story";
 import { lessonSteps, stepIndex, type LessonStep } from "@/lib/student";
 import { usePageTitle } from "@/lib/use-page-title";
 import { CatalogGate } from "./CatalogProvider";
+import Mascot from "./Mascot";
 import { useStudent } from "./useStudent";
 import {
   BackLink,
@@ -113,6 +115,9 @@ function Content({ id }: { id: string }) {
   const xp = s.published
     .filter((e) => e.moduleId === m.id)
     .reduce((n, e) => n + baseXp(e), 0);
+  const quest = questForPosition(world.world.position);
+  const piece = pieceNumber(world.lessons, m.id);
+  const qp = questProgress(world.lessons, (lid) => s.states[lid]?.complete ?? false);
 
   return (
     <div className="space-y-6">
@@ -186,6 +191,18 @@ function Content({ id }: { id: string }) {
               {total} {total === 1 ? "exercício" : "exercícios"} · até {xp} XP
               nesta lição.
             </p>
+            <div className="flex items-center gap-3 rounded-2xl bg-sky-50 p-3 text-sm dark:bg-sky-950">
+              <Mascot size={52} className="shrink-0" />
+              <p>
+                <strong>Bit:</strong>{" "}
+                {piece !== null
+                  ? `esta lição vale a ${quest.piece} ${piece} de ${qp.total} da missão “${quest.title}”.`
+                  : `esta lição é um extra da missão “${quest.title}”.`}{" "}
+                {st?.complete
+                  ? "Você já conquistou essa peça!"
+                  : `Resolva ${st ? st.needed : 0} ${st && st.needed === 1 ? "exercício" : "exercícios"} para conquistá-la.`}
+              </p>
+            </div>
             {m.optional && (
               <p className="rounded-xl bg-zinc-100 p-3 text-sm dark:bg-zinc-800">
                 Esta lição é complementar: vale estudar, mas ela não bloqueia a

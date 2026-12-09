@@ -162,6 +162,12 @@ Nos exercícios do site não existem `prompt()`, `alert()`, `document`, rede nem
 
 Os marcadores `{{1}}`, `{{2}}`... precisam corresponder às `lacunas`, na mesma quantidade. Cada lacuna aceita uma ou mais respostas.
 
+**Banco de peças.** O aluno vê as respostas (a primeira de cada lacuna) como peças para arrastar até o código, misturadas com algumas peças erradas. O site escolhe as erradas sozinho (palavras parecidas, números vizinhos); para controlar, escreva `"distratores": ["while", "for"]` (até 6 textos de até 28 caracteres, que não podem ser respostas aceitas). Respostas com mais de 28 caracteres ou de várias linhas não viram peça: o aluno digita.
+
+**Dois formatos que funcionam bem sem escrever código:**
+- *Ligar pares*: cada linha do modelo é um termo e uma lacuna (`"let    →  {{1}}\nconst  →  {{2}}"`); as respostas são as descrições.
+- *Acompanhar valores*: o modelo mostra um trecho de código e pede os valores finais (`"... a vale {{1}} e b vale {{2}}."`).
+
 ## Revisão e publicação de um mundo
 
 O importador cria tudo como **rascunho**. O fluxo para colocar um mundo no ar:

@@ -209,6 +209,28 @@
       "correta": 3,
       "dica": "Cada if tem a sua própria condição, testada separadamente.",
       "explicacao": "6 >= 7 é false, então o primeiro bloco é ignorado. 6 < 7 é true, então o segundo bloco executa. Depois, Fim."
+    },
+    {
+      "id": "m4-ligue-estruturas",
+      "tipo": "lacuna",
+      "titulo": "Ligue cada estrutura ao seu papel",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m4-introducao", "peso": 2 },
+        { "id": "m4-if", "peso": 1 }
+      ],
+      "enunciado": "Arraste cada descrição até a estrutura certa.",
+      "modelo": "if         →  {{1}}\nelse       →  {{2}}\nelse if    →  {{3}}\nswitch     →  {{4}}",
+      "lacunas": [
+        { "respostas": ["executa se for verdadeiro"] },
+        { "respostas": ["caminho se o teste falhar"] },
+        { "respostas": ["outro teste em sequência"] },
+        { "respostas": ["escolhe entre vários casos"] }
+      ],
+      "dica": "Pense em quem vem primeiro e em quem é a última opção.",
+      "explicacao": "if testa uma condição; else cobre o que sobrou; else if faz um novo teste; switch compara um valor com vários casos."
     }
   ]
 }

@@ -176,6 +176,27 @@
       "correta": 3,
       "dica": "Verifique cada nome: começo, espaços e palavras reservadas.",
       "explicacao": "total, nota_final, $preco e aluno2 seguem as regras: só letras, números, _ e $, e nenhum começa com número."
+    },
+    {
+      "id": "m2-rastreie-valores",
+      "tipo": "lacuna",
+      "titulo": "Acompanhe os valores das variáveis",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 8,
+      "conceitos": [
+        { "id": "m2-declaracao", "peso": 2 },
+        { "id": "m2-operacoes-numeros", "peso": 1 }
+      ],
+      "enunciado": "Execute o código na cabeça, linha por linha, e preencha os valores finais.",
+      "modelo": "let a = 5;\nlet b = a + 2;\na = b * 2;\n\nNo final, a vale {{1}} e b vale {{2}}.",
+      "lacunas": [
+        { "respostas": ["14"] },
+        { "respostas": ["7"] }
+      ],
+      "distratores": ["10", "12"],
+      "dica": "Calcule b primeiro (5 + 2). Depois a recebe b * 2. Só a muda na terceira linha.",
+      "explicacao": "b = 5 + 2 = 7. Depois a passa a ser b * 2 = 14. A variável b continua valendo 7."
     }
   ]
 }

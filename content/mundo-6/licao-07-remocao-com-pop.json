@@ -182,6 +182,28 @@
       "correta": 3,
       "dica": "Acompanhe o array a cada linha: [1], [1, 2], [1], [1, 3].",
       "explicacao": "No final o array é [1, 3]. O primeiro pop devolve 3 e o segundo devolve 1: 3 + 1 = 4."
+    },
+    {
+      "id": "m6-rastreie-push-pop",
+      "tipo": "lacuna",
+      "titulo": "Como o vetor fica?",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 8,
+      "conceitos": [
+        { "id": "m6-push", "peso": 2 },
+        { "id": "m6-pop", "peso": 3 },
+        { "id": "m6-shift-unshift", "peso": 1 }
+      ],
+      "enunciado": "Acompanhe o vetor v depois de cada linha.",
+      "modelo": "let v = [1, 2];\nv.push(3);\nv.push(4);\nv.pop();\nv.shift();\n\nNo final, v é [{{1}}] e tem {{2}} itens.",
+      "lacunas": [
+        { "respostas": ["2, 3"] },
+        { "respostas": ["2"] }
+      ],
+      "distratores": ["1, 2", "2, 3, 4"],
+      "dica": "Depois dos dois push: [1, 2, 3, 4]. O pop tira o último; o shift tira o primeiro.",
+      "explicacao": "[1, 2] → push → [1, 2, 3] → push → [1, 2, 3, 4] → pop → [1, 2, 3] → shift → [2, 3]. São 2 itens."
     }
   ]
 }

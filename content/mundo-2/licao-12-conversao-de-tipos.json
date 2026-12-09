@@ -195,6 +195,27 @@
       "correta": 2,
       "dica": "O * converte o texto em número; o + junta quando um dos lados é texto.",
       "explicacao": "a * b converte \"3\" em 3 e multiplica: 12 (number). a + b junta os valores como texto: \"34\"."
+    },
+    {
+      "id": "m2-ligue-conversoes",
+      "tipo": "lacuna",
+      "titulo": "O que cada conversão devolve?",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m2-conversao-tipos", "peso": 3 }
+      ],
+      "enunciado": "Arraste cada resultado até a conversão que o produz.",
+      "modelo": "Number(\"42\")   →  {{1}}\nString(42)     →  {{2}}\nNumber(\"abc\")  →  {{3}}",
+      "lacunas": [
+        { "respostas": ["o número 42"] },
+        { "respostas": ["o texto 42"] },
+        { "respostas": ["NaN (não é número)"] }
+      ],
+      "distratores": ["o número 0", "o texto abc"],
+      "dica": "Number() tenta virar número; String() vira texto. Se o texto não parece um número, o resultado é NaN.",
+      "explicacao": "Number(\"42\") vira o número 42; String(42) vira o texto \"42\"; Number(\"abc\") não consegue converter e devolve NaN."
     }
   ]
 }

@@ -478,6 +478,30 @@ function checkBlank(e, where, err) {
       `os marcadores do modelo (${numeros.join(", ")}) não correspondem às ${lacunas.length} lacunas (1 a ${lacunas.length}, sem repetir)`,
     );
   }
+  if (e.distratores !== undefined) {
+    const d = e.distratores;
+    if (
+      !Array.isArray(d) ||
+      d.length > 6 ||
+      d.some((x) => !texto(x) || len(x) > 28)
+    ) {
+      err(
+        where,
+        "distratores deve ser uma lista de até 6 textos curtos (até 28 caracteres)",
+      );
+    } else {
+      const aceitas = new Set(
+        lacunas.flatMap((l) =>
+          Array.isArray(l.respostas)
+            ? l.respostas.map((r) => String(r).trim().replace(/\s+/g, " "))
+            : [],
+        ),
+      );
+      for (const x of d)
+        if (aceitas.has(x.trim().replace(/\s+/g, " ")))
+          err(where, `o distrator "${x}" é uma resposta aceita de alguma lacuna`);
+    }
+  }
   lacunas.forEach((l, i) => {
     if (
       !Array.isArray(l.respostas) ||
@@ -539,6 +563,8 @@ export function exerciseRow(e) {
       template: e.modelo,
       blanks: e.lacunas.map((l) => ({ answers: l.respostas })),
     };
+    if (Array.isArray(e.distratores) && e.distratores.length > 0)
+      config.distractors = e.distratores.map((x) => x.trim());
   }
   if (!TIPOS_COM_CODIGO.includes(e.tipo) && e.explicacao)
     config.explanation = e.explicacao;

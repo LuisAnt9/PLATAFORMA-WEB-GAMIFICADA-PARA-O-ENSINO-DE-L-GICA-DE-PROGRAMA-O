@@ -251,6 +251,47 @@
       ],
       "dica": "Dentro do laço, ao achar um par, devolva-o; depois do laço, devolva -1.",
       "comentario": "O return dentro do if encerra a função no primeiro par. Se o laço termina sem achar, o return -1 final é executado."
+    },
+    {
+      "id": "m7-rastreie-return",
+      "tipo": "lacuna",
+      "titulo": "Funções que devolvem valores",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 11,
+      "conceitos": [
+        { "id": "m7-return", "peso": 3 }
+      ],
+      "enunciado": "Acompanhe as chamadas e o que cada uma devolve.",
+      "modelo": "function dobro(n) {\n  return n * 2;\n}\nlet a = dobro(4);\nlet b = dobro(a);\n\na vale {{1}} e b vale {{2}}",
+      "lacunas": [
+        { "respostas": ["8"] },
+        { "respostas": ["16"] }
+      ],
+      "distratores": ["4", "12"],
+      "dica": "O valor devolvido por uma chamada pode ser usado como argumento da próxima.",
+      "explicacao": "dobro(4) devolve 8, então a = 8. Depois dobro(8) devolve 16, então b = 16."
+    },
+    {
+      "id": "m7-rastreie-sem-return",
+      "tipo": "lacuna",
+      "titulo": "E quando não há return?",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 12,
+      "conceitos": [
+        { "id": "m7-return", "peso": 3 },
+        { "id": "m7-chamada", "peso": 1 }
+      ],
+      "enunciado": "Diferencie o que a função mostra na tela do que ela devolve.",
+      "modelo": "function mostra(n) {\n  console.log(n);\n}\nlet r = mostra(7);\n\nNa tela aparece {{1}} e r vale {{2}}.",
+      "lacunas": [
+        { "respostas": ["7"] },
+        { "respostas": ["undefined"] }
+      ],
+      "distratores": ["null", "0"],
+      "dica": "console.log mostra algo na tela; sem return, a função devolve undefined.",
+      "explicacao": "A função imprime 7, mas não devolve nada: sem return, o resultado da chamada é undefined."
     }
   ]
 }

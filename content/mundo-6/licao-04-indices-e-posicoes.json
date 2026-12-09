@@ -213,6 +213,29 @@
       "correta": 3,
       "dica": "Calcule primeiro i - 1 e i + 1.",
       "explicacao": "v[1] vale 20 e v[3] vale 40: 20 + 40 = 60."
+    },
+    {
+      "id": "m6-rastreie-indices",
+      "tipo": "lacuna",
+      "titulo": "O que há em cada posição?",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m6-indices", "peso": 3 },
+        { "id": "m6-length", "peso": 1 }
+      ],
+      "enunciado": "Lembre que a contagem de posições começa em 0.",
+      "modelo": "let frutas = [\"maçã\", \"uva\", \"pera\"];\n\nfrutas[0]       →  {{1}}\nfrutas[2]       →  {{2}}\nfrutas.length   →  {{3}}\nfrutas[3]       →  {{4}}",
+      "lacunas": [
+        { "respostas": ["maçã"] },
+        { "respostas": ["pera"] },
+        { "respostas": ["3"] },
+        { "respostas": ["undefined"] }
+      ],
+      "distratores": ["uva", "4"],
+      "dica": "A última posição de um vetor com 3 itens é a 2. A posição 3 não existe.",
+      "explicacao": "frutas[0] é \"maçã\"; frutas[2] é \"pera\"; length é 3; a posição 3 não existe, então o resultado é undefined."
     }
   ]
 }

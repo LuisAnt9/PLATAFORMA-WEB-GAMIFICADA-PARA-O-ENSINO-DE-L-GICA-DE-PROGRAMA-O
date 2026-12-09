@@ -186,6 +186,25 @@
       "correta": 2,
       "dica": "São dois if/else independentes: cada um escolhe o seu caminho.",
       "explicacao": "7 > 5 é true (A). Já 7 > 8 é false, então o segundo executa o else (D)."
+    },
+    {
+      "id": "m4-rastreie-if-else",
+      "tipo": "lacuna",
+      "titulo": "Qual caminho o programa segue?",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m4-if-else", "peso": 3 }
+      ],
+      "enunciado": "Siga o código e diga qual valor r recebe.",
+      "modelo": "let nota = 6;\nlet r;\nif (nota >= 7) {\n  r = \"aprovado\";\n} else {\n  r = \"recuperação\";\n}\n\nr vale {{1}}",
+      "lacunas": [
+        { "respostas": ["recuperação"] }
+      ],
+      "distratores": ["aprovado", "reprovado"],
+      "dica": "6 é maior ou igual a 7?",
+      "explicacao": "6 >= 7 é falso, então o programa executa o else e r recebe \"recuperação\"."
     }
   ]
 }

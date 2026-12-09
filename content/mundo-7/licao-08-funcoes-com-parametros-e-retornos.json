@@ -235,6 +235,27 @@
       ],
       "dica": "Guarde o menor e o maior vistos até agora, começando pelo primeiro elemento.",
       "comentario": "O laço atualiza o menor e o maior valor; no final, a função devolve os dois em um array."
+    },
+    {
+      "id": "m7-rastreie-parametros",
+      "tipo": "lacuna",
+      "titulo": "Chamadas dentro de chamadas",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 10,
+      "conceitos": [
+        { "id": "m7-parametros-retorno", "peso": 3 },
+        { "id": "m7-argumentos", "peso": 1 }
+      ],
+      "enunciado": "Resolva primeiro a chamada de dentro.",
+      "modelo": "function soma(x, y) {\n  return x + y;\n}\n\nsoma(2, 3)             →  {{1}}\nsoma(10, soma(1, 1))   →  {{2}}",
+      "lacunas": [
+        { "respostas": ["5"] },
+        { "respostas": ["12"] }
+      ],
+      "distratores": ["11", "15"],
+      "dica": "soma(1, 1) vale 2; depois calcule soma(10, 2).",
+      "explicacao": "soma(2, 3) = 5. Em soma(10, soma(1, 1)), a chamada interna dá 2 e depois 10 + 2 = 12."
     }
   ]
 }

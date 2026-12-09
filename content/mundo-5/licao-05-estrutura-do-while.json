@@ -248,6 +248,26 @@
       ],
       "dica": "O corpo vem antes do primeiro teste.",
       "explicacao": "O do...while executa o corpo, testa a condição e repete se ela for verdadeira."
+    },
+    {
+      "id": "m5-rastreie-do-while",
+      "tipo": "lacuna",
+      "titulo": "O do...while roda pelo menos uma vez",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 11,
+      "conceitos": [
+        { "id": "m5-do-while", "peso": 3 }
+      ],
+      "enunciado": "Repare que o teste vem depois do corpo.",
+      "modelo": "let c = 10;\ndo {\n  c++;\n} while (c < 5);\n\nNo final, c vale {{1}} e o corpo rodou {{2}} vez.",
+      "lacunas": [
+        { "respostas": ["11"] },
+        { "respostas": ["1"] }
+      ],
+      "distratores": ["10", "5"],
+      "dica": "O corpo roda antes do primeiro teste.",
+      "explicacao": "O corpo roda uma vez (c vira 11) e só então o teste 11 < 5 falha, encerrando o laço."
     }
   ]
 }

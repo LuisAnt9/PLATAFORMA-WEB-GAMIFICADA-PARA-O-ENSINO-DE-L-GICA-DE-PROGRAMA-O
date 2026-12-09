@@ -197,6 +197,28 @@
       "correta": 0,
       "dica": "Divisão por zero dá um infinito; o resto por zero e 0 / 0 não têm resultado válido.",
       "explicacao": "10 / 0 vale Infinity e -10 / 0 vale -Infinity. Já 10 % 0 e 0 / 0 não têm resultado numérico: NaN. Nenhuma delas causa erro."
+    },
+    {
+      "id": "m3-ligue-aritmeticos",
+      "tipo": "lacuna",
+      "titulo": "Ligue cada operação ao resultado",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m3-aritmeticos", "peso": 3 }
+      ],
+      "enunciado": "Arraste cada resultado até a operação correspondente.",
+      "modelo": "7 % 3   →  {{1}}\n2 ** 3  →  {{2}}\n9 / 3   →  {{3}}\n5 * 4   →  {{4}}",
+      "lacunas": [
+        { "respostas": ["1"] },
+        { "respostas": ["8"] },
+        { "respostas": ["3"] },
+        { "respostas": ["20"] }
+      ],
+      "distratores": ["2", "6"],
+      "dica": "% é o resto da divisão e ** é a potência.",
+      "explicacao": "7 % 3 = 1 (resto); 2 ** 3 = 8 (2 × 2 × 2); 9 / 3 = 3; 5 * 4 = 20."
     }
   ]
 }

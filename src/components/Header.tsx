@@ -55,7 +55,7 @@ export default function Header() {
               <Mascot size={28} className="!animate-none" />
             </span>
             <span className="text-lg font-extrabold tracking-tight">
-              Lógica <span className="text-emerald-600 dark:text-emerald-400">Gamificada</span>
+              Lógica <span className="text-emerald-700 dark:text-emerald-400">Gamificada</span>
             </span>
           </Link>
           {profile && (

@@ -205,6 +205,26 @@
       "correta": 1,
       "dica": "O switch compara usando ===: o texto \"2\" é igual ao número 2?",
       "explicacao": "O switch usa igualdade estrita (===). O texto \"2\" não é estritamente igual ao número 2, então nenhum case combina e o default executa."
+    },
+    {
+      "id": "m4-rastreie-switch",
+      "tipo": "lacuna",
+      "titulo": "Qual caso o switch escolhe?",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m4-switch", "peso": 3 }
+      ],
+      "enunciado": "Siga o switch para o valor de dia dado e para o valor 9.",
+      "modelo": "let dia = 3;\nswitch (dia) {\n  case 1: nome = \"seg\"; break;\n  case 2: nome = \"ter\"; break;\n  case 3: nome = \"qua\"; break;\n  default: nome = \"outro\";\n}\n\nCom dia = 3, nome vale {{1}}.\nSe dia fosse 9, nome valeria {{2}}.",
+      "lacunas": [
+        { "respostas": ["qua"] },
+        { "respostas": ["outro"] }
+      ],
+      "distratores": ["seg", "ter"],
+      "dica": "O default só roda quando nenhum case combina.",
+      "explicacao": "Com 3, o case 3 combina e nome vira \"qua\". Com 9, nenhum case combina e o default define \"outro\"."
     }
   ]
 }

@@ -204,6 +204,25 @@
       "correta": 2,
       "dica": "A primeira cadeia executa um bloco só; os dois if finais são independentes.",
       "explicacao": "15 é divisível por 3 e por 5. Na primeira cadeia, só o primeiro bloco verdadeiro executa (Fizz). Os dois if seguintes são testados separadamente, e os dois são verdadeiros (Fizz2 e Buzz2)."
+    },
+    {
+      "id": "m4-rastreie-else-if",
+      "tipo": "lacuna",
+      "titulo": "Em qual faixa a temperatura cai?",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m4-else-if", "peso": 3 }
+      ],
+      "enunciado": "Siga os testes na ordem e diga o valor de msg.",
+      "modelo": "let t = 25;\nlet msg;\nif (t > 30) {\n  msg = \"calor\";\n} else if (t > 20) {\n  msg = \"agradável\";\n} else {\n  msg = \"frio\";\n}\n\nmsg vale {{1}}",
+      "lacunas": [
+        { "respostas": ["agradável"] }
+      ],
+      "distratores": ["calor", "frio"],
+      "dica": "Os testes são feitos de cima para baixo; o primeiro verdadeiro vence.",
+      "explicacao": "25 > 30 é falso; 25 > 20 é verdadeiro, então msg recebe \"agradável\" e o resto é ignorado."
     }
   ]
 }

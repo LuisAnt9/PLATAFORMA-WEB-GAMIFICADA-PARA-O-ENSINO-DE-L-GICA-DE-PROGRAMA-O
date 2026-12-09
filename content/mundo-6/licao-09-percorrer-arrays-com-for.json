@@ -289,6 +289,26 @@
       ],
       "dica": "Guarde dois valores durante o laço: o maior e o segundo maior.",
       "comentario": "O laço mantém o maior e o segundo maior vistos até agora, atualizando os dois conforme cada elemento."
+    },
+    {
+      "id": "m6-rastreie-percorrer",
+      "tipo": "lacuna",
+      "titulo": "Some os itens do vetor",
+      "dificuldade": "medio",
+      "publicado": false,
+      "posicao": 11,
+      "conceitos": [
+        { "id": "m6-percorrer-for", "peso": 3 }
+      ],
+      "enunciado": "Acompanhe o laço que percorre o vetor.",
+      "modelo": "let notas = [4, 7, 9];\nlet soma = 0;\nfor (let i = 0; i < notas.length; i++) {\n  soma += notas[i];\n}\n\nsoma vale {{1}} e o laço roda {{2}} vezes.",
+      "lacunas": [
+        { "respostas": ["20"] },
+        { "respostas": ["3"] }
+      ],
+      "distratores": ["16", "21"],
+      "dica": "i vale 0, 1 e 2: as três posições do vetor.",
+      "explicacao": "4 + 7 + 9 = 20. O laço roda 3 vezes porque notas.length é 3."
     }
   ]
 }

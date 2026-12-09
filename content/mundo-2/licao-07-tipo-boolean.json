@@ -177,6 +177,29 @@
       "correta": 0,
       "dica": "O sinal === compara se os dois valores são iguais e dá um valor lógico.",
       "explicacao": "a e b valem 7, então a === b é true. O resultado da comparação é guardado em iguais e seu tipo é boolean."
+    },
+    {
+      "id": "m2-ligue-valor-tipo",
+      "tipo": "lacuna",
+      "titulo": "Ligue cada valor ao seu tipo",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 8,
+      "conceitos": [
+        { "id": "m2-string", "peso": 2 },
+        { "id": "m2-number", "peso": 2 },
+        { "id": "m2-boolean", "peso": 2 }
+      ],
+      "enunciado": "Arraste cada tipo até o valor que ele descreve.",
+      "modelo": "\"Olá\"   →  {{1}}\n42      →  {{2}}\ntrue    →  {{3}}\n3.14    →  {{4}}",
+      "lacunas": [
+        { "respostas": ["string"] },
+        { "respostas": ["number"] },
+        { "respostas": ["boolean"] },
+        { "respostas": ["number"] }
+      ],
+      "dica": "Texto entre aspas é string; números (inteiros ou decimais) são number; true e false são boolean.",
+      "explicacao": "\"Olá\" é string (texto). 42 e 3.14 são number: em JavaScript inteiros e decimais têm o mesmo tipo. true é boolean."
     }
   ]
 }

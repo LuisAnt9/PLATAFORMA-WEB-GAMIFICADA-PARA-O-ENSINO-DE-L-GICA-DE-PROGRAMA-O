@@ -191,6 +191,25 @@
       "correta": 2,
       "dica": "Com texto, += junta; com número, += soma.",
       "explicacao": "Com o texto \"5\", cada += junta mais um 5: \"555\". Com o número 5, cada += soma: 5 + 5 + 5 = 15."
+    },
+    {
+      "id": "m3-rastreie-atribuicao",
+      "tipo": "lacuna",
+      "titulo": "Quanto vale x no final?",
+      "dificuldade": "facil",
+      "publicado": false,
+      "posicao": 9,
+      "conceitos": [
+        { "id": "m3-atribuicao", "peso": 3 }
+      ],
+      "enunciado": "Acompanhe x linha por linha e diga quanto ele vale no final.",
+      "modelo": "let x = 10;\nx += 5;\nx -= 3;\nx *= 2;\n\nx vale {{1}}",
+      "lacunas": [
+        { "respostas": ["24"] }
+      ],
+      "distratores": ["18", "20", "12"],
+      "dica": "Vá anotando o valor de x depois de cada linha: 10, depois 15...",
+      "explicacao": "10 + 5 = 15; 15 - 3 = 12; 12 * 2 = 24."
     }
   ]
 }

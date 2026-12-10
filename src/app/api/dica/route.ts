@@ -120,11 +120,20 @@ export async function POST(request: Request) {
         signal: AbortSignal.timeout(20_000),
       },
     );
-    if (!res.ok) throw new Error(`Gemini ${res.status}`);
+    if (!res.ok) {
+      // O corpo do erro do Google diz o motivo (chave inválida, modelo indisponível, cota...).
+      const detail = (await res.text().catch(() => "")).slice(0, 300);
+      throw new Error(`Gemini ${res.status}: ${detail}`);
+    }
     const text = extractGeminiText(await res.json());
     if (!text) throw new Error("resposta vazia");
     return json({ hint: text, remaining });
-  } catch {
+  } catch (e) {
+    // Só o motivo técnico vai para o log do servidor (sem chave e sem o código do aluno).
+    console.error(
+      "[dica] falha ao chamar o Gemini:",
+      e instanceof Error ? e.message : String(e),
+    );
     refund(); // falha do serviço não gasta a dica do aluno
     return json(
       { error: "A IA não respondeu agora. Tente de novo em instantes." },

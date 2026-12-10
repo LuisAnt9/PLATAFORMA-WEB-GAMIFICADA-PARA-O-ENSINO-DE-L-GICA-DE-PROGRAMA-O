@@ -89,6 +89,17 @@ export default function AjudaPage() {
             </dd>
           </div>
           <div>
+            <dt className="font-medium">Esqueci minha senha.</dt>
+            <dd className="text-zinc-600 dark:text-zinc-400">
+              Na tela de{" "}
+              <Link href="/entrar" className={link}>
+                Entrar
+              </Link>
+              , toque em &quot;Esqueci minha senha&quot;, digite seu e-mail e
+              abra o link que chegar (olhe também o spam).
+            </dd>
+          </div>
+          <div>
             <dt className="font-medium">Quero apagar meus dados.</dt>
             <dd className="text-zinc-600 dark:text-zinc-400">
               No{" "}

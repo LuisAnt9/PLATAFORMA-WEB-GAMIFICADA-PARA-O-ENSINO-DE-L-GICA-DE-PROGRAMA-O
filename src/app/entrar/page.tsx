@@ -5,11 +5,15 @@ import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Termo } from "@/components/ConsentGate";
 import { TERMS_VERSION } from "@/lib/privacy";
+import { authMessage } from "@/components/AuthProvider";
+import { getSupabase } from "@/lib/supabase";
 
 export default function EntrarPage() {
   usePageTitle("Entrar");
   const { signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<"entrar" | "cadastrar">("entrar");
+  const [mode, setMode] = useState<"entrar" | "cadastrar" | "recuperar">(
+    "entrar",
+  );
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -24,11 +28,30 @@ export default function EntrarPage() {
     setBusy(true);
     setError(null);
     setInfo(null);
-    if (mode === "entrar") {
+    if (mode === "recuperar") {
+      try {
+        const { error: err } = await getSupabase().auth.resetPasswordForEmail(
+          email.trim(),
+          { redirectTo: `${window.location.origin}/redefinir-senha` },
+        );
+        if (err && err.message.toLowerCase().includes("rate limit")) {
+          setError(authMessage(err.message));
+        } else {
+          // Resposta igual exista ou não a conta, para não revelar quem está cadastrado.
+          setInfo(
+            "Se este e-mail tiver uma conta, enviamos um link para criar uma nova senha. Confira também a caixa de spam.",
+          );
+        }
+      } catch {
+        setError("Não foi possível enviar agora. Tente de novo em instantes.");
+      }
+    } else if (mode === "entrar") {
       setError(await signIn(email.trim(), password));
     } else {
       if (!agree || over18 === null) {
-        setError("Para criar a conta, informe sua idade e aceite a política de privacidade.");
+        setError(
+          "Para criar a conta, informe sua idade e aceite a política de privacidade.",
+        );
         setBusy(false);
         return;
       }
@@ -59,7 +82,11 @@ export default function EntrarPage() {
         {"</>"}
       </span>
       <h1 className="mb-1 text-2xl font-semibold tracking-tight">
-        {mode === "entrar" ? "Entrar" : "Criar conta"}
+        {mode === "entrar"
+          ? "Entrar"
+          : mode === "recuperar"
+            ? "Esqueci minha senha"
+            : "Criar conta"}
       </h1>
       <p className="mb-6 text-sm text-zinc-600 dark:text-zinc-400">
         Plataforma de lógica de programação — IFPI Campus Picos.
@@ -91,23 +118,30 @@ export default function EntrarPage() {
             autoComplete="email"
           />
         </label>
-        <label className="block text-sm">
-          Senha
-          <input
-            className={field}
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            minLength={6}
-            autoComplete={
-              mode === "entrar" ? "current-password" : "new-password"
-            }
-          />
-        </label>
+        {mode !== "recuperar" && (
+          <label className="block text-sm">
+            Senha
+            <input
+              className={field}
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={6}
+              autoComplete={
+                mode === "entrar" ? "current-password" : "new-password"
+              }
+            />
+          </label>
+        )}
 
         {mode === "cadastrar" && (
-          <Termo over18={over18} setOver18={setOver18} agree={agree} setAgree={setAgree} />
+          <Termo
+            over18={over18}
+            setOver18={setOver18}
+            agree={agree}
+            setAgree={setAgree}
+          />
         )}
 
         {error && (
@@ -132,7 +166,13 @@ export default function EntrarPage() {
           disabled={busy}
           className="w-full rounded-xl bg-emerald-700 px-4 py-2.5 font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
         >
-          {busy ? "Aguarde..." : mode === "entrar" ? "Entrar" : "Cadastrar"}
+          {busy
+            ? "Aguarde..."
+            : mode === "entrar"
+              ? "Entrar"
+              : mode === "recuperar"
+                ? "Enviar link"
+                : "Cadastrar"}
         </button>
       </form>
 
@@ -141,16 +181,33 @@ export default function EntrarPage() {
           Política de privacidade
         </a>
       </p>
+      {mode === "entrar" && (
+        <button
+          type="button"
+          onClick={() => {
+            setMode("recuperar");
+            setError(null);
+            setInfo(null);
+          }}
+          className="mt-4 block text-sm text-emerald-700 hover:underline dark:text-emerald-400"
+        >
+          Esqueci minha senha
+        </button>
+      )}
       <button
+        type="button"
         onClick={() => {
           setMode(mode === "entrar" ? "cadastrar" : "entrar");
           setError(null);
+          setInfo(null);
         }}
-        className="mt-4 text-sm text-emerald-700 hover:underline dark:text-emerald-400"
+        className="mt-3 block text-sm text-emerald-700 hover:underline dark:text-emerald-400"
       >
         {mode === "entrar"
           ? "Não tem conta? Cadastre-se"
-          : "Já tem conta? Entrar"}
+          : mode === "recuperar"
+            ? "Voltar para entrar"
+            : "Já tem conta? Entrar"}
       </button>
     </div>
   );

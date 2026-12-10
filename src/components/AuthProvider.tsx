@@ -58,8 +58,8 @@ export function useAuth(): AuthState {
 }
 
 const PUBLIC_PATHS = ["/entrar"];
-/** Páginas abertas a qualquer pessoa, com ou sem login (a política de privacidade). */
-const OPEN_PATHS = ["/privacidade"];
+/** Páginas abertas a qualquer pessoa, com ou sem login (política de privacidade, ajuda e redefinição de senha). */
+const OPEN_PATHS = ["/privacidade", "/ajuda", "/redefinir-senha"];
 
 /** Traduz as mensagens de erro mais comuns do Supabase Auth. */
 export function authMessage(message: string): string {
@@ -238,7 +238,10 @@ export default function AuthProvider({
     [loading, profile, loadError],
   );
 
-  if (!isOpen && (loading || (!session && !isPublic) || (session && isPublic))) {
+  if (
+    !isOpen &&
+    (loading || (!session && !isPublic) || (session && isPublic))
+  ) {
     return (
       <AuthContext.Provider value={value}>
         <p

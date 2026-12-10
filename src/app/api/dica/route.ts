@@ -60,7 +60,10 @@ export async function POST(request: Request) {
   if (quotaError) {
     if (quotaError.message.includes("IA_DESLIGADA")) {
       return json(
-        { error: "Você desligou a dica com IA no seu Perfil. Ligue de novo para usá-la." },
+        {
+          error:
+            "Você desligou a dica com IA no seu Perfil. Ligue de novo para usá-la.",
+        },
         403,
       );
     }
@@ -91,30 +94,33 @@ export async function POST(request: Request) {
 
   const refund = () => void db.rpc("refund_ai_hint", { p_id: hint_id });
   try {
-    const payloadFor = (thinkingOff: boolean) => JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: [
-        {
-          role: "user",
-          parts: [
-            {
-              text: buildHintPrompt(exerciseFromRow(row), {
-                code: asText(body.code),
-                attempt: asText(body.attempt),
-              }),
-            },
-          ],
+    const payloadFor = (thinkingOff: boolean) =>
+      JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                text: buildHintPrompt(exerciseFromRow(row), {
+                  code: asText(body.code),
+                  attempt: asText(body.attempt),
+                }),
+              },
+            ],
+          },
+        ],
+        generationConfig: {
+          temperature: 0.4,
+          maxOutputTokens: 1024,
+          // Hint curta não precisa de "raciocínio" interno (deixa a resposta lenta).
+          ...(thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
         },
-      ],
-      generationConfig: {
-        temperature: 0.4,
-        maxOutputTokens: 1024,
-        // Hint curta não precisa de "raciocínio" interno (deixa a resposta lenta).
-        ...(thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
-      },
-    });
-    const call = (m: string, thinkingOff = true) =>
-      fetch(
+      });
+    const t0 = Date.now();
+    const call = (m: string, thinkingOff = true) => {
+      console.log("[dica] chamando", m, "após", Date.now() - t0, "ms");
+      return fetch(
         `${GEMINI_API}/models/${encodeURIComponent(m)}:generateContent`,
         {
           method: "POST",
@@ -126,6 +132,7 @@ export async function POST(request: Request) {
           signal: AbortSignal.timeout(25_000),
         },
       );
+    };
     let model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
     let res = await call(model);
     if (res.status === 404) {
@@ -138,7 +145,15 @@ export async function POST(request: Request) {
     }
     // Alguns modelos não aceitam desligar o raciocínio: tenta sem isso.
     if (res.status === 400) res = await call(model, false);
-    console.log("[dica] modelo usado:", model, "status:", res.status);
+    console.log(
+      "[dica] modelo usado:",
+      model,
+      "status:",
+      res.status,
+      "em",
+      Date.now() - t0,
+      "ms",
+    );
     if (!res.ok) {
       // O corpo do erro do Google diz o motivo (chave inválida, modelo indisponível, cota...).
       const detail = (await res.text().catch(() => "")).slice(0, 300);

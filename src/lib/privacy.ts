@@ -16,7 +16,6 @@ export const POLICY: { title: string; body: string[] }[] = [
       "Dados da conta: nome, e-mail e senha (a senha é guardada de forma protegida pelo serviço de login; nós não a vemos).",
       "Dados de estudo: os exercícios que você tenta e resolve, cada tentativa (o que você respondeu, se acertou, quanto tempo levou, qual dica usou e o tipo de erro), seus pontos, medalhas, missões e os dias em que praticou.",
       "Dados da turma: as turmas em que você entrou, as atividades e avaliações, e as suas entregas.",
-      "Uso da dica com IA: quantas dicas você pediu e para quais exercícios.",
       "Respostas dos questionários de avaliação da plataforma (SUS e escala Likert), quando você decide responder.",
     ],
   },
@@ -27,13 +26,6 @@ export const POLICY: { title: string; body: string[] }[] = [
       "Permitir que o seu professor acompanhe a turma e veja quais conceitos precisam de revisão. O professor só vê as turmas dele.",
       "Pesquisa acadêmica do TCC: avaliar a usabilidade e a experiência de aprendizagem. Os resultados são apresentados de forma agregada, sem identificar você.",
       "Não vendemos nem compartilhamos seus dados com empresas, e não usamos para publicidade.",
-    ],
-  },
-  {
-    title: "Dica com inteligência artificial",
-    body: [
-      "Quando você pede uma dica com IA, o enunciado do exercício e o código ou a resposta que você escreveu são enviados ao Google (serviço Gemini) para gerar a dica. Não envie dados pessoais no código.",
-      "Você pode desligar a dica com IA a qualquer momento no seu Perfil. Com ela desligada, nada é enviado ao Google.",
     ],
   },
   {
@@ -50,7 +42,7 @@ export const POLICY: { title: string; body: string[] }[] = [
     body: [
       "Acessar e levar os seus dados: em Perfil, \"Baixar meus dados\" gera um arquivo com tudo que guardamos sobre você.",
       "Excluir a conta: em Perfil, \"Excluir minha conta\" apaga a conta e todos os seus dados (progresso, tentativas, medalhas, entregas e respostas identificadas). Respostas anônimas de questionários não têm ligação com você e, por isso, não podem ser localizadas nem apagadas.",
-      "Corrigir o nome, desligar a dica com IA e sair do ranking: tudo em Perfil.",
+      "Corrigir o nome e sair do ranking: tudo em Perfil.",
     ],
   },
   {
@@ -74,7 +66,7 @@ export const POLICY: { title: string; body: string[] }[] = [
   {
     title: "Contato",
     body: [
-      "Dúvidas ou pedidos sobre os seus dados: fale com o professor responsável pela disciplina ou pelo projeto.",
+      "Dúvidas ou pedidos sobre os seus dados: fale com o professor responsável pela disciplina ou pelo projeto. A página de Ajuda traz o contato de suporte, quando houver.",
     ],
   },
 ];

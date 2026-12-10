@@ -82,6 +82,8 @@ const pages=[
   {name:"prof-atividade-relatorio",role:"professor",path:"/professor/atividades/1",wait:"text=Desempenho por conceito"},
   {name:"prof-aluno",role:"professor",path:"/professor/turmas/c1/alunos/s1",wait:"text=Visão do professor"},
   {name:"privacidade",role:"aluno",path:"/privacidade",wait:"text=Quais dados guardamos"},
+  {name:"ajuda",role:"aluno",path:"/ajuda",wait:"text=Guia rápido para alunos e professores"},
+  {name:"nao-encontrada",role:"aluno",path:"/pagina-que-nao-existe",wait:"text=Página não encontrada"},
   {name:"pesquisa",role:"aluno",path:"/pesquisa",wait:"text=Usabilidade da plataforma"},
   {name:"prof-pesquisa",role:"professor",path:"/professor/pesquisa",wait:"text=Dados insuficientes"},
   {name:"ranking",role:"aluno",path:"/ranking",wait:"table"},

@@ -91,35 +91,42 @@ export async function POST(request: Request) {
 
   const refund = () => void db.rpc("refund_ai_hint", { p_id: hint_id });
   try {
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [
+    const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: [
+        {
+          role: "user",
+          parts: [
             {
-              role: "user",
-              parts: [
-                {
-                  text: buildHintPrompt(exerciseFromRow(row), {
-                    code: asText(body.code),
-                    attempt: asText(body.attempt),
-                  }),
-                },
-              ],
+              text: buildHintPrompt(exerciseFromRow(row), {
+                code: asText(body.code),
+                attempt: asText(body.attempt),
+              }),
             },
           ],
-          generationConfig: { temperature: 0.4, maxOutputTokens: 1024 },
-        }),
-        signal: AbortSignal.timeout(20_000),
-      },
-    );
+        },
+      ],
+      generationConfig: { temperature: 0.4, maxOutputTokens: 1024 },
+    });
+    const call = (m: string) =>
+      fetch(
+        `${GEMINI_API}/models/${encodeURIComponent(m)}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          body: payload,
+          signal: AbortSignal.timeout(20_000),
+        },
+      );
+    let res = await call(process.env.GEMINI_MODEL || "gemini-2.5-flash");
+    if (res.status === 404) {
+      // Modelo aposentado: usa um Flash que a chave realmente enxerga.
+      const alt = await findFlashModel(apiKey);
+      if (alt) res = await call(alt);
+    }
     if (!res.ok) {
       // O corpo do erro do Google diz o motivo (chave inválida, modelo indisponível, cota...).
       const detail = (await res.text().catch(() => "")).slice(0, 300);
@@ -139,6 +146,34 @@ export async function POST(request: Request) {
       { error: "A IA não respondeu agora. Tente de novo em instantes." },
       502,
     );
+  }
+}
+
+const GEMINI_API = "https://generativelanguage.googleapis.com/v1beta";
+
+async function findFlashModel(apiKey: string): Promise<string | null> {
+  try {
+    const r = await fetch(`${GEMINI_API}/models?pageSize=200`, {
+      headers: { "x-goog-api-key": apiKey },
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!r.ok) return null;
+    const data = (await r.json()) as {
+      models?: { name?: string; supportedGenerationMethods?: string[] }[];
+    };
+    const names = (data.models ?? [])
+      .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+      .map((m) => (m.name ?? "").replace(/^models\//, ""))
+      .filter(
+        (n) =>
+          /^gemini-[\d.]+-flash(-\d+)?$/.test(n) ||
+          /^gemini-flash-latest$/.test(n),
+      )
+      .sort()
+      .reverse();
+    return names[0] ?? null;
+  } catch {
+    return null;
   }
 }
 

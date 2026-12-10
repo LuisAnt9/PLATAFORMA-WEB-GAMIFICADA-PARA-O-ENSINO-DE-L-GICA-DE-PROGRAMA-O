@@ -1,25 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import type { HintContext } from "@/lib/ai-hint";
 import { conceptsOf, type Exercise } from "@/lib/catalog";
-import AiHint from "./AiHint";
 import { useCatalog } from "./CatalogProvider";
 
 const btn =
   "rounded-xl border border-zinc-300 bg-white px-5 py-2.5 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800";
 
 /**
- * Dicas em três níveis, uma de cada vez: 1) dica do professor, 2) pista do conceito, 3) dica com IA.
+ * Dicas em dois níveis, uma de cada vez: 1) dica do professor, 2) pista do conceito.
  * Nenhuma entrega a solução. O maior nível aberto é informado (`onLevel`) e gravado nas tentativas.
  */
 export default function HintPanel({
   exercise,
-  getContext,
   onLevel,
 }: {
   exercise: Exercise;
-  getContext: () => HintContext;
   onLevel: (level: number) => void;
 }) {
   const { catalog } = useCatalog();
@@ -61,13 +57,6 @@ export default function HintPanel({
       >
         Dica do conceito
       </button>
-      <AiHint
-        exerciseId={exercise.id}
-        getContext={getContext}
-        disabled={level < 2}
-        disabledReason="Abra a dica do conceito antes"
-        onReceived={() => reach(3)}
-      />
 
       {open1 && (
         <p className="w-full basis-full rounded-lg bg-amber-50 p-3 text-sm dark:bg-amber-950">

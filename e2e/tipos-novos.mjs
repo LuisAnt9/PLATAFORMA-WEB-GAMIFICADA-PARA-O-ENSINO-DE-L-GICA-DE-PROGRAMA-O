@@ -18,8 +18,7 @@ const exs=[
 async function newCtx(role,{viewport={width:1000,height:1100}}={}){
   const ctx=await b.newContext({viewport});
   await ctx.addInitScript(s=>localStorage.setItem("sb-shmdjhfleduxefoodrfm-auth-token",JSON.stringify(s)),session);
-  const st={attempts:[],posts:[],patches:[],aiCalls:0,progress:[]};
-  await ctx.route("**/api/dica",async route=>{ st.aiCalls++; await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({hint:"Pista da IA: pense no valor de x depois de cada linha.",remaining:9})}); });
+  const st={attempts:[],posts:[],patches:[],progress:[]};
   await ctx.route("**/*.supabase.co/**", async route=>{
     const req=route.request(), u=req.url(), m=req.method(), acc=req.headers()["accept"]||"";
     const json=(body,code=200)=>route.fulfill({status:code,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify(body)});
@@ -65,22 +64,18 @@ const runCode=async p=>{ await p.locator(".cm-content").first().focus(); await p
 
   // ---- dicas em níveis (usa o mesmo exercício)
   const dicaConceito=p.getByRole("button",{name:"Dica do conceito"});
-  const dicaIA=p.getByRole("button",{name:/Dica com IA/});
-  ok("dica do conceito e dica com IA começam bloqueadas", await dicaConceito.isDisabled() && await dicaIA.isDisabled());
+  ok("dica do conceito começa bloqueada e não há dica com IA", await dicaConceito.isDisabled() && (await p.getByRole("button",{name:/Dica com IA/}).count())===0);
   await p.getByRole("button",{name:"Dica",exact:true}).click();
-  ok("dica 1 mostra a dica do professor e libera a do conceito", (await main(p)).includes("Acompanhe x linha por linha.") && await dicaConceito.isEnabled() && await dicaIA.isDisabled());
+  ok("dica 1 mostra a dica do professor e libera a do conceito", (await main(p)).includes("Acompanhe x linha por linha.") && await dicaConceito.isEnabled());
   await dicaConceito.click();
   const t2=await main(p);
   ok("dica 2 mostra o conceito do exercício e a explicação da lição", t2.includes("Introdução às variáveis") && t2.includes("Reler a explicação da lição"));
   await p.click("summary:has-text('Reler a explicação da lição')");
   ok("a explicação da lição abre", (await main(p)).includes("uma variável guarda um valor"));
-  ok("dica 2 libera a dica com IA", await dicaIA.isEnabled());
-  await dicaIA.click(); await p.waitForSelector("text=Pista da IA");
-  ok("dica com IA responde pelo servidor", st.aiCalls===1);
   await p.locator("label:has-text('4')").first().click();
   await p.click("button:has-text('Verificar resposta')");
   await p.waitForSelector("text=Ainda não");
-  ok("a tentativa seguinte registra o nível 3 de dica", st.attempts.at(-1).p_hint_level===3);
+  ok("a tentativa seguinte registra o nível 2 de dica", st.attempts.at(-1).p_hint_level===2);
   ok("sem erros de página (interpretação e dicas)", errs.length===0);
 
   // ---- ordenação, só pelo teclado

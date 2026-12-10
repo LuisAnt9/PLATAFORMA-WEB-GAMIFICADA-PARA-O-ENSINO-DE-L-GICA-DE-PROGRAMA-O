@@ -1,11 +1,10 @@
 "use client";
 
 import { stepOfExercise } from "@/lib/student";
-import type { HintContext } from "@/lib/ai-hint";
 import { usePageTitle } from "@/lib/use-page-title";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getStreak, logActivity } from "@/lib/activity-store";
 import { saveAttempt, type Submission } from "@/lib/attempts";
 import {
@@ -43,9 +42,7 @@ import Mascot from "./Mascot";
 import OrderBody, { type OrderResult } from "./OrderBody";
 import SolutionPanel from "./SolutionPanel";
 import TestList from "./TestList";
-
-const show = (v: unknown) =>
-  v === undefined ? "undefined" : JSON.stringify(v);
+import { primaryButton } from "./ui";
 
 export default function ExerciseView({ exercise }: { exercise: Exercise }) {
   usePageTitle(exercise.title);
@@ -62,10 +59,12 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
   const [openedAt] = useState(() => Date.now());
   const lastAttemptAt = useRef<number | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [gain, setGain] = useState<{ xp: number; badges: string[]; extras: string[] } | null>(
-    null,
-  );
-  // maior nível de dica aberto (0 a 3), gravado junto das tentativas
+  const [gain, setGain] = useState<{
+    xp: number;
+    badges: string[];
+    extras: string[];
+  } | null>(null);
+  // maior nível de dica aberto (0 a 2), gravado junto das tentativas
   const [hintLevel, setHintLevel] = useState(0);
   // por tipo de exercício
   const [code, setCode] = useState(exercise.starterCode);
@@ -102,6 +101,16 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
     blankResult?.passed === true ||
     orderResult?.passed === true;
 
+  // Ao acertar, leva o botão de seguir para a tela e deixa o foco nele (Enter já avança).
+  const nextRef = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    if (!passedNow) return;
+    const el = nextRef.current;
+    if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    el.focus({ preventScroll: true });
+  }, [passedNow]);
+
   /** Registra a tentativa para a análise pedagógica (não bloqueia nem altera XP, medalhas ou sequência). */
   function logAttempt(submission: Submission, passed: boolean) {
     const now = Date.now();
@@ -113,9 +122,7 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
       passed,
       durationMs,
       hintLevel,
-      ...(assignmentId
-        ? { mode: "atividade" as const, assignmentId }
-        : {}),
+      ...(assignmentId ? { mode: "atividade" as const, assignmentId } : {}),
     });
   }
 
@@ -212,48 +219,6 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
     setBusy(true);
     await finish(passed);
     setBusy(false);
-  }
-
-  /** O que o aluno tem na tela agora, para a dica com IA. */
-  function hintContext(): HintContext {
-    if (codeLike) {
-      const failed = codeResult?.fatal
-        ? codeResult.fatal
-        : (codeResult?.tests ?? [])
-            .filter((t) => !t.passed)
-            .map(
-              (t) =>
-                `${exercise.functionName}(${t.args.map(show).join(", ")}) → ` +
-                (t.error
-                  ? `erro: ${t.error}`
-                  : t.expectedOutput
-                    ? `saída esperada ${show(t.expectedOutput)}, obtida ${show(t.receivedOutput ?? [])}`
-                    : `esperado ${show(t.expected)}, recebido ${show(t.received)}`),
-            )
-            .join("\n");
-      return { code, attempt: failed || undefined };
-    }
-    if (exercise.kind === "order") {
-      return {
-        attempt: orderResult
-          ? `Tentou uma ordem; ${orderResult.inPlace} de ${order.length} passos na posição certa.`
-          : undefined,
-      };
-    }
-    if (isChoiceKind(exercise.kind)) {
-      const opt = selected === null ? undefined : choice?.options[selected];
-      return {
-        attempt: opt
-          ? `Marcou: ${opt} (${choiceResult === false ? "errada" : "ainda não conferida"})`
-          : undefined,
-      };
-    }
-    const filled = answers.filter(Boolean);
-    return {
-      attempt: filled.length
-        ? `Lacunas preenchidas: ${answers.map((a, i) => `${i + 1}=${a || "(vazia)"}`).join(", ")}`
-        : undefined,
-    };
   }
 
   return (
@@ -359,7 +324,13 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
         <BlankBody
           view={blank}
           seed={exercise.id}
-          extra={Array.isArray(exercise.config.distractors) ? exercise.config.distractors.filter((x): x is string => typeof x === "string") : []}
+          extra={
+            Array.isArray(exercise.config.distractors)
+              ? exercise.config.distractors.filter(
+                  (x): x is string => typeof x === "string",
+                )
+              : []
+          }
           answers={answers}
           result={blankResult}
           disabled={busy}
@@ -392,7 +363,6 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
       {!broken && (
         <HintPanel
           exercise={exercise}
-          getContext={hintContext}
           onLevel={(n) => setHintLevel((l) => Math.max(l, n))}
         />
       )}
@@ -478,13 +448,49 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
             </div>
           </div>
         )}
-        {passedNow && nextExercise && (
-          <Link
-            href={`/exercicio/${nextExercise.id}`}
-            className="inline-block text-emerald-700 hover:underline dark:text-emerald-400"
-          >
-            Próximo: {nextExercise.title} →
-          </Link>
+        {passedNow && (
+          <div className="pop-in flex flex-wrap items-center gap-3 pt-1">
+            {nextExercise && !assignmentId ? (
+              <Link
+                ref={nextRef}
+                href={
+                  nextExercise.moduleId === exercise.moduleId
+                    ? `/exercicio/${nextExercise.id}`
+                    : `/licao/${nextExercise.moduleId}`
+                }
+                className={`${primaryButton} !px-7 !py-3.5 text-lg`}
+              >
+                <span className="flex flex-col items-start leading-tight">
+                  <span>
+                    {nextExercise.moduleId === exercise.moduleId
+                      ? "Próximo exercício"
+                      : "Próxima lição"}
+                  </span>
+                  <span className="text-xs font-normal opacity-90">
+                    {nextExercise.title}
+                  </span>
+                </span>
+                <span aria-hidden className="text-2xl">
+                  →
+                </span>
+              </Link>
+            ) : (
+              <Link
+                ref={nextRef}
+                href={
+                  assignmentId
+                    ? `/atividades/${assignmentId}`
+                    : `/licao/${exercise.moduleId}?passo=${stepOfExercise(exercise)}`
+                }
+                className={`${primaryButton} !px-7 !py-3.5 text-lg`}
+              >
+                {assignmentId ? "Voltar à atividade" : "Voltar à lição"}
+                <span aria-hidden className="text-2xl">
+                  →
+                </span>
+              </Link>
+            )}
+          </div>
         )}
       </div>
     </div>

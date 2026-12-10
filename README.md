@@ -45,7 +45,7 @@ Outros comandos: `npm run lint`, `npm test`, `npm run build`, `npm run e2e` (tes
 - Ranking anonimizado (nome abreviado) e página de perfil com estatísticas, medalhas e histórico.
 - Cadastro e login (Supabase Auth); progresso por usuário no Postgres com RLS (`supabase/migrations`).
 
-- **Dica com IA (Gemini)**: botão "✨ Dica com IA" em cada exercício. Rota `/api/dica` no servidor (a chave `GEMINI_API_KEY` nunca vai ao navegador), pista sem a resposta pronta, limite de 10 dicas por aluno por dia e histórico em `ai_hints` (migration 0008) para a avaliação.
+- **Dicas em dois níveis**: "Dica" (do professor) e "Dica do conceito". A dica com IA (Gemini) foi retirada; as colunas e funções do banco dela (migration 0008) ficam sem uso.
 
 - **Modo aprendizado** (inspirado na trilha de conceitos do Exercism): os módulos abrem em ordem, resolvendo 70% de um para liberar o próximo; cada módulo tem um texto de "conceito" (migration 0009, editável pelo professor). O **modo prática** libera tudo; professores nunca têm bloqueio. A regra está em `src/lib/learning.ts`.
 

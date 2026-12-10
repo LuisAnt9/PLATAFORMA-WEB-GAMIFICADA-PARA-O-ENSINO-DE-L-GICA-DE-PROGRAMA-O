@@ -62,7 +62,7 @@ async function newCtx(role){
   await p.waitForSelector("text=Todos os testes passaram",{timeout:8000});
   ok("código registrado como tentativa: código enviado, testes aprovados e sem categoria de erro", st.attempts.length===1 && st.attempts[0].p_exercise==="soma" && st.attempts[0].p_passed===true && st.attempts[0].p_answer.includes("return a+b") && st.attempts[0].p_tests_passed===st.attempts[0].p_tests_total && st.attempts[0].p_error_category===null);
   ok("executa e acerta com testes do banco; XP gravado", st.upserts.length===1 && st.upserts[0].exercise_id==="soma" && st.upserts[0].xp===30);
-  ok("sugere o próximo exercício", (await p.locator("main").innerText()).includes("Próximo: Dobro"));
+  ok("sugere o próximo exercício", (await p.locator("main").innerText()).includes("Dobro") && (await p.locator("a:has-text('Dobro')").count())===1);
   await p.goto(BASE+"/exercicio/nao-existe");
   await p.waitForSelector("text=Exercício não encontrado",{timeout:8000});
   ok("exercício inexistente mostra aviso", true);

@@ -41,20 +41,6 @@ export interface SurveySummary {
   likert: { n: number; sufficient: boolean; mean_score?: number; item_means?: Record<string, number>; anonymous?: number };
 }
 
-export interface AiComparison {
-  sufficient: boolean;
-  com_ia?: number;
-  sem_ia?: number;
-  min: number;
-  grupos?: {
-    grupo: "com" | "sem";
-    alunos: number;
-    tentativas_por_aluno: number;
-    taxa_de_acerto: number;
-    exercicios_resolvidos_por_aluno: number;
-  }[];
-}
-
 export async function loadSummary(classId: string | null): Promise<SurveySummary> {
   const { data, error } = await getSupabase().rpc("survey_summary", { p_class: classId });
   if (error) fail(error);
@@ -63,12 +49,6 @@ export async function loadSummary(classId: string | null): Promise<SurveySummary
     sus: d.sus ?? { n: 0, sufficient: false },
     likert: d.likert ?? { n: 0, sufficient: false },
   };
-}
-
-export async function loadAiComparison(classId: string | null): Promise<AiComparison> {
-  const { data, error } = await getSupabase().rpc("ai_hint_comparison", { p_class: classId });
-  if (error) fail(error);
-  return data as AiComparison;
 }
 
 export async function exportCsv(classId: string | null): Promise<string> {

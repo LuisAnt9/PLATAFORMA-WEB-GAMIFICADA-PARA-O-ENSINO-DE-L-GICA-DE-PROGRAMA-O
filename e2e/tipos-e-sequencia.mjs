@@ -71,9 +71,9 @@ const headerStreak=async p=>(await p.locator("header [aria-label^='Sequência']"
   ok("acerto também registrado como tentativa", st.attempts.length===2 && st.attempts[1].p_selected===2 && st.attempts[1].p_passed===true);
   ok("acerto gravado como resolvido com XP", st.upserts[1].solved===true && st.upserts[1].xp===20 && st.upserts[1].attempts===2);
   ok("segunda atividade do mesmo dia soma sem duplicar a sequência", st.activity.length===2 && st.activity[1].p_solved===true && (await headerStreak(p))==="Sequência: 3 dias");
-  ok("sugere o próximo exercício", (await p.locator("main").innerText()).includes("Próximo: Complete a condicional"));
+  ok("sugere o próximo exercício", (await p.locator("main").innerText()).includes("Complete a condicional") && (await p.locator("a:has-text('Complete a condicional')").count())===1);
 
-  await p.click("text=Próximo: Complete a condicional");
+  await p.click("a:has-text('Complete a condicional')");
   await p.waitForSelector("button[data-slot]");
   ok("lacunas aparecem como espaços no código, com um banco de peças (respostas + alternativas)", await p.locator("button[data-slot]").count()===2 && await p.locator("ul[aria-label='Banco de peças'] button").count()>=4);
   const peca=t=>p.locator("ul[aria-label='Banco de peças'] button",{hasText:new RegExp("^"+t+"$")});

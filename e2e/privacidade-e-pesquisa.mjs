@@ -26,7 +26,6 @@ async function newCtx(role,{logged=true,consent=true,aiOff=false}={}){
     if(u.includes("/rpc/delete_my_account")){ st.calls.push(["delete_my_account"]); return json(null); }
     if(u.includes("/rpc/submit_survey")){ const p=body(); st.calls.push(["submit_survey",p]); st.done.push({kind:p.p_kind}); return json(p.p_kind==="sus"?75:null); }
     if(u.includes("/rpc/survey_summary")) return json(st.summary??{sus:{n:3,sufficient:false},likert:{n:0,sufficient:false}});
-    if(u.includes("/rpc/ai_hint_comparison")) return json({sufficient:false,com_ia:2,sem_ia:7,min:5});
     if(u.includes("/rpc/export_survey_csv")){ st.csvArgs.push(body()); return json('id,data,questionario,modo,turma,nome,pontuacao_sus,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,comentario\n1,"2026-11-10 10:00",sus,anonima,"Turma P","",75.0,4,2,4,2,4,2,4,2,4,2,"Gostei"'); }
     if(u.includes("/rpc/sync_gamification")) return json({bonus_xp:0,missions:[],new_worlds:[],worlds_done:[]});
     if(u.includes("/rest/v1/survey_done")) return json(st.done);
@@ -84,12 +83,7 @@ const main=p=>p.locator("main").innerText();
 {
   const {p,errs}=await newCtx("aluno");
   await p.goto(BASE+"/perfil"); await p.waitForSelector("h2:has-text('Privacidade e dados')");
-  const ai=p.getByRole("checkbox",{name:/Usar a dica com IA/});
-  ok("dica com IA vem ligada e o texto avisa do envio ao Google", await ai.isChecked() && (await main(p)).includes("enviados ao Google"));
-  await ai.click(); await p.waitForTimeout(700);
-  ok("desligar a dica grava a escolha no perfil", st.patches.some(x=>x.ai_hints_enabled===false) && !(await ai.isChecked()));
-  await p.goto(BASE+"/exercicio/e1"); await p.waitForSelector("text=A dica com IA está desligada");
-  ok("no exercício, a dica com IA aparece desligada, com o caminho para religar", await p.getByRole("button",{name:/Dica com IA/}).isDisabled() && await p.locator("a:has-text('Ligar no Perfil')").count()===1);
+  ok("a dica com IA não existe mais no perfil", (await p.getByRole("checkbox",{name:/dica com IA/}).count())===0 && !(await main(p)).includes("Google (Gemini)"));
   await p.goto(BASE+"/perfil"); await p.waitForSelector("h2:has-text('Privacidade e dados')");
   const [dl]=await Promise.all([p.waitForEvent("download"),p.getByRole("button",{name:"Baixar meus dados"}).click()]);
   const conteudo=fs.readFileSync(await dl.path(),"utf8");
@@ -135,7 +129,7 @@ const main=p=>p.locator("main").innerText();
   await p.goto(BASE+"/professor/pesquisa"); await p.waitForSelector("h1:has-text('Pesquisa')"); await p.waitForSelector("text=Dados insuficientes");
   let t=await main(p);
   ok("com poucas respostas mostra só a contagem (não identifica ninguém)", t.includes("3 respostas") && t.includes("o resumo aparece com 5 ou mais"));
-  ok("a comparação com e sem IA explica o mínimo de alunos e o cuidado na leitura", t.includes("2 alunos com IA e 7 sem IA") && t.includes("não prova que a dica causa"));
+  ok("a pesquisa não traz mais a comparação com dica com IA", !t.includes("com e sem uso"));
   const [dl]=await Promise.all([p.waitForEvent("download"),p.getByRole("button",{name:"Baixar respostas (CSV)"}).click()]);
   const csv=fs.readFileSync(await dl.path(),"utf8");
   ok("o CSV baixado tem BOM (acentos no Excel), cabeçalho e as linhas", dl.suggestedFilename()==="respostas-pesquisa.csv" && csv.charCodeAt(0)===0xFEFF && csv.includes("id,data,questionario,modo,turma,nome,pontuacao_sus") && csv.includes("anonima"));

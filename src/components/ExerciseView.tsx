@@ -449,7 +449,7 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
           </div>
         )}
         {passedNow && (
-          <div className="pop-in flex flex-wrap items-center gap-3 pt-1">
+          <div className="pop-in pt-1">
             {nextExercise && !assignmentId ? (
               <Link
                 ref={nextRef}
@@ -458,7 +458,7 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
                     ? `/exercicio/${nextExercise.id}`
                     : `/licao/${nextExercise.moduleId}`
                 }
-                className={`${primaryButton} !px-7 !py-3.5 text-lg`}
+                className={`${primaryButton} w-full justify-between !px-7 !py-3.5 text-lg sm:w-auto`}
               >
                 <span className="flex flex-col items-start leading-tight">
                   <span>
@@ -482,7 +482,7 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
                     ? `/atividades/${assignmentId}`
                     : `/licao/${exercise.moduleId}?passo=${stepOfExercise(exercise)}`
                 }
-                className={`${primaryButton} !px-7 !py-3.5 text-lg`}
+                className={`${primaryButton} w-full justify-between !px-7 !py-3.5 text-lg sm:w-auto`}
               >
                 {assignmentId ? "Voltar à atividade" : "Voltar à lição"}
                 <span aria-hidden className="text-2xl">

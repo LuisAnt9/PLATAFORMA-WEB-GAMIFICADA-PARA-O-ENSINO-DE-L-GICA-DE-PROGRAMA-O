@@ -5,6 +5,7 @@ import AuthProvider from "@/components/AuthProvider";
 import CatalogProvider from "@/components/CatalogProvider";
 import ConsentGate from "@/components/ConsentGate";
 import GamificationSync from "@/components/GamificationSync";
+import BottomNav from "@/components/BottomNav";
 import Header from "@/components/Header";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -59,10 +60,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <main
                 id="conteudo"
                 tabIndex={-1}
-                className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 outline-none"
+                className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 pb-28 outline-none sm:pb-8"
               >
                 <ConsentGate>{children}</ConsentGate>
               </main>
+              <BottomNav />
             </CatalogProvider>
           </AuthProvider>
         </Suspense>

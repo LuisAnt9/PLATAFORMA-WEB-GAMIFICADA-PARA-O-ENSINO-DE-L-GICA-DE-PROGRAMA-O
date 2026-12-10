@@ -8,29 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 import { useStreak } from "@/lib/activity-store";
 import { useBadgeContext, useTotalXp } from "./useBadgeContext";
 import { earnedBadges, levelInfo } from "@/lib/gamification";
-
-const NAV = [
-  { href: "/", label: "Início" },
-  { href: "/mundos", label: "Mundos" },
-  { href: "/atividades", label: "Minhas atividades", onlyStudent: true },
-  { href: "/conquistas", label: "Conquistas" },
-  { href: "/progresso", label: "Meu progresso" },
-  { href: "/ranking", label: "Ranking" },
-  { href: "/perfil", label: "Perfil" },
-  { href: "/professor", label: "Professor", onlyProfessor: true },
-];
-
-/** Telas que pertencem a cada item do menu (o exercício e a lição fazem parte de "Mundos"). */
-function isActive(href: string, pathname: string) {
-  if (href === "/") return pathname === "/";
-  if (href === "/mundos")
-    return (
-      pathname.startsWith("/mundos") ||
-      pathname.startsWith("/licao") ||
-      pathname.startsWith("/exercicio")
-    );
-  return pathname.startsWith(href);
-}
+import { NAV, isActive } from "@/lib/nav";
 
 export default function Header() {
   const pathname = usePathname();
@@ -55,11 +33,17 @@ export default function Header() {
               <Mascot size={28} className="!animate-none" />
             </span>
             <span className="text-lg font-extrabold tracking-tight">
-              Lógica <span className="text-emerald-700 dark:text-emerald-400">Gamificada</span>
+              Lógica{" "}
+              <span className="text-emerald-700 dark:text-emerald-400">
+                Gamificada
+              </span>
             </span>
           </Link>
           {profile && (
-            <nav aria-label="Principal" className="flex flex-wrap gap-1 text-sm">
+            <nav
+              aria-label="Principal"
+              className="hidden flex-wrap gap-1 text-sm sm:flex"
+            >
               {NAV.filter(
                 (n) =>
                   (!n.onlyProfessor || profile.role === "professor") &&

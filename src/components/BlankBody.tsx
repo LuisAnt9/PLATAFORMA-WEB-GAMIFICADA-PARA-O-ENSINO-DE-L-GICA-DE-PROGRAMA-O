@@ -150,7 +150,7 @@ export default function BlankBody({
                     : `Lacuna ${p.index + 1}: vazia`
                 }
                 aria-invalid={ok === false ? true : undefined}
-                className={`mx-0.5 inline-flex min-w-[3.5rem] items-center justify-center rounded-lg border-2 px-2 align-middle font-mono text-sm ${
+                className={`mx-0.5 my-1 inline-flex min-h-11 min-w-[5rem] items-center justify-center rounded-lg border-2 px-2 align-middle font-mono text-sm ${
                   value
                     ? tone
                     : `border-dashed ${isActive || hot ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950" : "border-zinc-400 bg-white dark:bg-zinc-800"}`

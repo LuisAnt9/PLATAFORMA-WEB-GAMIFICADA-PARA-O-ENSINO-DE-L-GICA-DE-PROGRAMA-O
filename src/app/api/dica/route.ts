@@ -91,7 +91,7 @@ export async function POST(request: Request) {
 
   const refund = () => void db.rpc("refund_ai_hint", { p_id: hint_id });
   try {
-    const payload = JSON.stringify({
+    const payloadFor = (thinkingOff: boolean) => JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [
         {
@@ -106,9 +106,14 @@ export async function POST(request: Request) {
           ],
         },
       ],
-      generationConfig: { temperature: 0.4, maxOutputTokens: 1024 },
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 1024,
+        // Hint curta não precisa de "raciocínio" interno (deixa a resposta lenta).
+        ...(thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+      },
     });
-    const call = (m: string) =>
+    const call = (m: string, thinkingOff = true) =>
       fetch(
         `${GEMINI_API}/models/${encodeURIComponent(m)}:generateContent`,
         {
@@ -117,16 +122,23 @@ export async function POST(request: Request) {
             "Content-Type": "application/json",
             "x-goog-api-key": apiKey,
           },
-          body: payload,
-          signal: AbortSignal.timeout(20_000),
+          body: payloadFor(thinkingOff),
+          signal: AbortSignal.timeout(25_000),
         },
       );
-    let res = await call(process.env.GEMINI_MODEL || "gemini-2.5-flash");
+    let model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    let res = await call(model);
     if (res.status === 404) {
       // Modelo aposentado: usa um Flash que a chave realmente enxerga.
       const alt = await findFlashModel(apiKey);
-      if (alt) res = await call(alt);
+      if (alt) {
+        model = alt;
+        res = await call(model);
+      }
     }
+    // Alguns modelos não aceitam desligar o raciocínio: tenta sem isso.
+    if (res.status === 400) res = await call(model, false);
+    console.log("[dica] modelo usado:", model, "status:", res.status);
     if (!res.ok) {
       // O corpo do erro do Google diz o motivo (chave inválida, modelo indisponível, cota...).
       const detail = (await res.text().catch(() => "")).slice(0, 300);
@@ -149,6 +161,8 @@ export async function POST(request: Request) {
   }
 }
 
+export const maxDuration = 60;
+
 const GEMINI_API = "https://generativelanguage.googleapis.com/v1beta";
 
 async function findFlashModel(apiKey: string): Promise<string | null> {
@@ -164,11 +178,7 @@ async function findFlashModel(apiKey: string): Promise<string | null> {
     const names = (data.models ?? [])
       .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
       .map((m) => (m.name ?? "").replace(/^models\//, ""))
-      .filter(
-        (n) =>
-          /^gemini-[\d.]+-flash(-\d+)?$/.test(n) ||
-          /^gemini-flash-latest$/.test(n),
-      )
+      .filter((n) => /^gemini-[\d.]+-flash(-\d+)?$/.test(n))
       .sort()
       .reverse();
     return names[0] ?? null;

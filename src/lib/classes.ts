@@ -1,4 +1,5 @@
 import type { ClassData, MemberRow, ProgressRow } from "./class-stats";
+import { fetchAll } from "./fetch-all";
 import { getSupabase } from "./supabase";
 
 export interface MyClass {
@@ -91,9 +92,7 @@ export async function listTeacherClasses(
   }));
 }
 
-export async function getTeacherClass(
-  classId: string,
-): Promise<{
+export async function getTeacherClass(classId: string): Promise<{
   id: string;
   name: string;
   code: string;
@@ -106,8 +105,18 @@ export async function getTeacherClass(
     .maybeSingle();
   if (error) fail(error);
   if (!data) return null;
-  const r = data as { id: string; name: string; code: string; archived?: boolean };
-  return { id: r.id, name: r.name, code: r.code, archived: r.archived === true };
+  const r = data as {
+    id: string;
+    name: string;
+    code: string;
+    archived?: boolean;
+  };
+  return {
+    id: r.id,
+    name: r.name,
+    code: r.code,
+    archived: r.archived === true,
+  };
 }
 
 export async function createClass(name: string): Promise<void> {
@@ -161,12 +170,17 @@ export async function loadClassData(classId: string): Promise<ClassData> {
   const ids = rows.map((r) => r.student_id);
   const [prof, prog] = await Promise.all([
     supabase.from("profiles").select("id, name").in("id", ids),
-    supabase
-      .from("exercise_progress")
-      .select(
-        "user_id, exercise_id, attempts, solved, first_try, xp, solved_at, updated_at",
-      )
-      .in("user_id", ids),
+    fetchAll((a, b) =>
+      supabase
+        .from("exercise_progress")
+        .select(
+          "user_id, exercise_id, attempts, solved, first_try, xp, solved_at, updated_at",
+        )
+        .in("user_id", ids)
+        .order("user_id")
+        .order("exercise_id")
+        .range(a, b),
+    ),
   ]);
   if (prof.error) fail(prof.error);
   if (prog.error) fail(prog.error);

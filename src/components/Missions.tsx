@@ -62,7 +62,7 @@ function MissionCard({ m }: { m: Mission }) {
             <span
               className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${
                 m.claimed
-                  ? "bg-emerald-600 text-white"
+                  ? "bg-emerald-700 text-white"
                   : "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200"
               }`}
             >

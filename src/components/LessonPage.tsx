@@ -247,7 +247,7 @@ function Content({ id }: { id: string }) {
                       aria-label={p?.solved ? "Resolvido" : "Pendente"}
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm ${
                         p?.solved
-                          ? "bg-emerald-600 text-white"
+                          ? "bg-emerald-700 text-white"
                           : "border-2 border-zinc-300 text-zinc-600 dark:border-zinc-600 dark:text-zinc-300"
                       }`}
                     >

@@ -11,6 +11,7 @@ import {
   type ExerciseRow,
   type ModuleRow,
 } from "@/lib/catalog";
+import { fetchAll } from "@/lib/fetch-all";
 import { getSupabase } from "@/lib/supabase";
 import { useLoader } from "@/lib/use-loader";
 import { useAuth } from "./AuthProvider";
@@ -35,11 +36,23 @@ async function fetchCatalog(): Promise<Catalog> {
   const supabase = getSupabase();
   const [m, e, c, l, w] = await Promise.all([
     supabase.from("modules").select(MODULE_COLUMNS).order("position"),
-    supabase.from("exercises").select(EXERCISE_COLUMNS).order("position"),
+    fetchAll((a, b) =>
+      supabase
+        .from("exercises")
+        .select(EXERCISE_COLUMNS)
+        .order("position")
+        .order("id")
+        .range(a, b),
+    ),
     supabase.from("concepts").select("id, title, description, world_id"),
-    supabase
-      .from("exercise_concepts")
-      .select("exercise_id, concept_id, weight"),
+    fetchAll((a, b) =>
+      supabase
+        .from("exercise_concepts")
+        .select("exercise_id, concept_id, weight")
+        .order("exercise_id")
+        .order("concept_id")
+        .range(a, b),
+    ),
     supabase.from("worlds").select("id, title, objective, position"),
   ]);
   if (m.error || e.error) throw new Error((m.error ?? e.error)!.message);

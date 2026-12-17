@@ -59,7 +59,7 @@ function ConceptDetail({ studentId, conceptId }: { studentId: string; conceptId:
             key={a.id}
             role="img"
             aria-label={a.passed ? "acertou" : "errou"}
-            className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${a.passed ? "bg-emerald-600 text-white" : "bg-zinc-200 text-zinc-800 dark:bg-zinc-700 dark:text-zinc-100"}`}
+            className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${a.passed ? "bg-emerald-700 text-white" : "bg-zinc-200 text-zinc-800 dark:bg-zinc-700 dark:text-zinc-100"}`}
           >
             {a.passed ? "✓" : "✗"}
           </span>

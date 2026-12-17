@@ -4,7 +4,7 @@ export const card =
   "rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900";
 
 export const primaryButton =
-  "btn-game inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 font-semibold text-white shadow-[0_4px_0_0_#064e3b] hover:bg-emerald-600";
+  "btn-game inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 font-semibold text-white shadow-[0_4px_0_0_#064e3b] hover:bg-emerald-800";
 
 export const secondaryButton =
   "btn-game inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 font-medium shadow-[0_3px_0_0_#d4d4d8] hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-[0_3px_0_0_#27272a] dark:hover:bg-zinc-800";

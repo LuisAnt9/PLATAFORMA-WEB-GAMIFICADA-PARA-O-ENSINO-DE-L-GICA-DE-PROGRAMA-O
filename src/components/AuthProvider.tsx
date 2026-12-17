@@ -14,6 +14,7 @@ import { clearActivity, loadActivity } from "@/lib/activity-store";
 import { clearGamification, syncGamification } from "@/lib/gamification-store";
 import { clearProgress, loadProgress } from "@/lib/progress-store";
 import { getSupabase } from "@/lib/supabase";
+import LoadError from "./LoadError";
 
 export interface Profile {
   id: string;
@@ -257,17 +258,12 @@ export default function AuthProvider({
   if (session && loadError) {
     return (
       <AuthContext.Provider value={value}>
-        <div className="mx-auto max-w-md p-8 text-center" role="alert">
-          <p className="mb-4 text-red-700 dark:text-red-300">
-            Não foi possível carregar seus dados: {loadError}
-          </p>
-          <button
-            onClick={() => void value.signOut()}
-            className="rounded-lg border border-zinc-300 px-4 py-2 dark:border-zinc-700"
-          >
-            Sair
-          </button>
-        </div>
+        <LoadError
+          message={loadError}
+          onRetry={() => hydrate(session)}
+          onSecondary={() => void value.signOut()}
+          secondaryLabel="Sair"
+        />
       </AuthContext.Provider>
     );
   }

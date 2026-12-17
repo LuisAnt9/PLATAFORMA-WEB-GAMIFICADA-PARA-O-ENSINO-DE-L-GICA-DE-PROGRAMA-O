@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   title: { default: "Lógica Gamificada", template: "%s · Lógica Gamificada" },
   description:
     "Plataforma web gamificada para o ensino de lógica de programação.",
+  // Piloto da pesquisa: não aparecer em buscadores. Para publicar de vez, apague esta linha.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

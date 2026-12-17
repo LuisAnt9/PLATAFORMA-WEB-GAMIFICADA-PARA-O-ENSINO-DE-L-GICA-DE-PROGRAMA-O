@@ -15,6 +15,7 @@ import { fetchAll } from "@/lib/fetch-all";
 import { getSupabase } from "@/lib/supabase";
 import { useLoader } from "@/lib/use-loader";
 import { useAuth } from "./AuthProvider";
+import LoadError from "./LoadError";
 
 interface CatalogState {
   catalog: Catalog;
@@ -141,17 +142,8 @@ export default function CatalogProvider({
 
 /** Mostra carregando/erro enquanto o catálogo não está pronto; depois renderiza os filhos. */
 export function CatalogGate({ children }: { children: React.ReactNode }) {
-  const { loading, error } = useCatalog();
-  if (error) {
-    return (
-      <p
-        role="alert"
-        className="rounded-lg bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950 dark:text-red-200"
-      >
-        Não foi possível carregar os exercícios: {error}
-      </p>
-    );
-  }
+  const { loading, error, reload } = useCatalog();
+  if (error) return <LoadError message={error} onRetry={reload} />;
   if (loading) {
     return (
       <p role="status" className="text-zinc-500 dark:text-zinc-400">

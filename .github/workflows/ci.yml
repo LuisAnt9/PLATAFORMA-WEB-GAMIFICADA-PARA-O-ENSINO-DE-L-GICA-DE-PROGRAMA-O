@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      # O Next gera os tipos PageProps/LayoutProps; sem isso o tsc falha num checkout limpo.
+      - run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm run content:check
       - run: npm test

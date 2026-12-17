@@ -27,6 +27,7 @@ import { useWideScreen } from "@/lib/use-wide-screen";
 import { useLoader } from "@/lib/use-loader";
 import ActivityChart from "./ActivityChart";
 import { CatalogGate, useCatalog } from "./CatalogProvider";
+import ClassExport from "./ClassExport";
 import ConceptPanel from "./ConceptPanel";
 import ProgressMatrix from "./ProgressMatrix";
 
@@ -605,6 +606,7 @@ function Content({ id }: { id: string }) {
               atividades, mas os alunos e o histórico são mantidos.
             </p>
           </div>
+          <ClassExport className={cls.name} data={analytics.data} />
           <button
             onClick={() => void removeClass()}
             className="mt-6 text-sm text-red-700 hover:underline dark:text-red-300"

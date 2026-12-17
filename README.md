@@ -78,3 +78,7 @@ Outros comandos: `npm run lint`, `npm test`, `npm run build`, `npm run e2e` (tes
 2. Verificação de acertos no servidor (hoje a correção roda no navegador e as respostas ficam legíveis).
 3. (feito) Rotina diária que mantém o Supabase ativo: `.github/workflows/keep-alive.yml` + migration 0007.
 4. (feito) Passada de design e acessibilidade: contraste, foco visível, alvos de toque de 44 px, link "pular para o conteúdo", títulos de página, cabeçalho adaptado ao celular, editor acessível com tema escuro e `prefers-reduced-motion`. Auditoria com axe-core em 60 combinações (telas × celular/computador × claro/escuro) sem violações.
+
+## Backup
+
+Veja [docs/backup.md](docs/backup.md): exportação de CSV por turma, rotina semanal e o que fazer se o Supabase pausar.

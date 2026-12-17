@@ -1,3 +1,4 @@
+import type { AttemptRow } from "./class-export";
 import type { ClassData, MemberRow, ProgressRow } from "./class-stats";
 import { fetchAll } from "./fetch-all";
 import { getSupabase } from "./supabase";
@@ -195,4 +196,25 @@ export async function loadClassData(classId: string): Promise<ClassData> {
     }))
     .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   return { members, progress: prog.data as ProgressRow[] };
+}
+
+/** Todas as tentativas dos alunos informados (o banco só devolve as de alunos das turmas deste professor). */
+export async function loadClassAttempts(
+  studentIds: string[],
+): Promise<AttemptRow[]> {
+  if (studentIds.length === 0) return [];
+  const supabase = getSupabase();
+  const { data, error } = await fetchAll<AttemptRow>((a, b) =>
+    supabase
+      .from("attempts")
+      .select(
+        "user_id, exercise_id, created_at, kind, passed, answer, tests_passed, tests_total, error_category, misconception, duration_ms, mode, hint_level",
+      )
+      .in("user_id", studentIds)
+      .order("created_at")
+      .order("id")
+      .range(a, b),
+  );
+  if (error) fail(error);
+  return data ?? [];
 }

@@ -28,6 +28,7 @@ await ctx.route("**/*.supabase.co/**", async route=>{
   const req=route.request(), u=req.url(), m=req.method(), acc=req.headers()["accept"]||"";
   const json=(body,code=200)=>route.fulfill({status:code,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify(body)});
   if(m==="OPTIONS") return route.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"*"}});
+  if(u.includes("/rest/v1/attempts")) return json([{user_id:"s1",exercise_id:"a",created_at:ago(1),kind:"code",passed:true,answer:"=1+1",tests_passed:1,tests_total:1,error_category:null,misconception:null,duration_ms:5000,mode:"livre",hint_level:0}]);
   if(u.includes("/rest/v1/modules")) return json([{id:"m1",title:"Fundamentos",focus:"F",position:1}]);
   if(u.includes("/rest/v1/exercises")) return json(exercises);
   if(u.includes("/rest/v1/profiles")) return u.includes("id=in.")?json(names):json({id:uid,name:"Prof Lima",role:"professor"});
@@ -76,6 +77,15 @@ await p.screenshot({path:OUT+"/exercicios.png",fullPage:true});
 
 await p.click("role=tab[name='Configurações']");
 ok("aba de configurações com renomear e apagar", (await p.locator("main").innerText()).includes("Apagar esta turma"));
+// exportação CSV
+const dl=async(name)=>{const [d]=await Promise.all([p.waitForEvent("download"),p.click(`role=button[name='${name}']`)]);return {file:d.suggestedFilename(),txt:fs.readFileSync(await d.path(),"utf8")};};
+const e1=await dl("Baixar progresso (CSV)");
+ok("CSV de progresso anonimizado (A01, sem nomes)", e1.txt.charCodeAt(0)===0xfeff && /A01;/.test(e1.txt) && !/Ana|Beto|s1;/.test(e1.txt) && /progresso/.test(e1.file));
+const e2=await dl("Baixar tentativas (CSV)");
+ok("CSV de tentativas com fórmula neutralizada", /'=1\+1/.test(e2.txt) && /tentativas/.test(e2.file));
+await p.getByLabel(/Anonimizar alunos/).uncheck();
+const e3=await dl("Baixar progresso (CSV)");
+ok("sem anonimizar: nomes aparecem", /Ana Souza/.test(e3.txt));
 ok("sem erros de página", errs.length===0 || (console.log(errs),false));
 await b.close();
 console.log(failed? `\n${failed} FALHA(S)` : "\nTODOS OS FLUXOS OK");

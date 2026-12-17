@@ -12,7 +12,7 @@ import { NAV, isActive } from "@/lib/nav";
 
 export default function Header() {
   const pathname = usePathname();
-  const { profile, signOut } = useAuth();
+  const { profile } = useAuth();
   const badgeCtx = useBadgeContext();
   const streak = useStreak();
   const xp = useTotalXp();
@@ -105,12 +105,6 @@ export default function Header() {
                 />
               </div>
             </div>
-            <button
-              onClick={() => void signOut()}
-              className="rounded-lg border border-zinc-300 px-3 py-1 font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            >
-              Sair
-            </button>
           </div>
         )}
       </div>

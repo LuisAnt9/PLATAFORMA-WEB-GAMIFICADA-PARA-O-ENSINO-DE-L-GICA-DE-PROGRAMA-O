@@ -15,7 +15,7 @@ import { useProgress } from "@/lib/progress-store";
 
 function PerfilContent() {
   usePageTitle("Perfil");
-  const { profile, updateName } = useAuth();
+  const { profile, updateName, signOut } = useAuth();
   const { catalog } = useCatalog();
   const streak = useStreak();
   const [today] = useState(() => localDay());
@@ -188,6 +188,13 @@ function PerfilContent() {
             Salvar
           </button>
         </form>
+        <button
+          type="button"
+          onClick={() => void signOut()}
+          className="mt-4 rounded-xl border border-zinc-300 px-5 py-2.5 font-medium hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+        >
+          Sair da conta
+        </button>
         {msg && (
           <p
             role={msg.ok ? "status" : "alert"}

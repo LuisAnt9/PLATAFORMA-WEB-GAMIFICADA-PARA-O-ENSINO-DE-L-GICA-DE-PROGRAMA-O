@@ -217,7 +217,7 @@
         { "id": "m4-switch", "peso": 3 }
       ],
       "enunciado": "Siga o switch para o valor de dia dado e para o valor 9.",
-      "modelo": "let dia = 3;\nswitch (dia) {\n  case 1: nome = \"seg\"; break;\n  case 2: nome = \"ter\"; break;\n  case 3: nome = \"qua\"; break;\n  default: nome = \"outro\";\n}\n\nCom dia = 3, nome vale {{1}}.\nSe dia fosse 9, nome valeria {{2}}.",
+      "modelo": "let dia = 3;\nlet nome;\nswitch (dia) {\n  case 1: nome = \"seg\"; break;\n  case 2: nome = \"ter\"; break;\n  case 3: nome = \"qua\"; break;\n  default: nome = \"outro\";\n}\n\nCom dia = 3, nome vale {{1}}.\nSe dia fosse 9, nome valeria {{2}}.",
       "lacunas": [
         { "respostas": ["qua"] },
         { "respostas": ["outro"] }

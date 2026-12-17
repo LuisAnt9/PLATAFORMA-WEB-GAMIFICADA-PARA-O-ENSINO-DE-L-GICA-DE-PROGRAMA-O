@@ -198,7 +198,7 @@
       "enunciado": "Acompanhe o vetor v depois de cada linha.",
       "modelo": "let v = [1, 2];\nv.push(3);\nv.push(4);\nv.pop();\nv.shift();\n\nNo final, v é [{{1}}] e tem {{2}} itens.",
       "lacunas": [
-        { "respostas": ["2, 3"] },
+        { "respostas": ["2, 3", "2,3"] },
         { "respostas": ["2"] }
       ],
       "distratores": ["1, 2", "2, 3, 4"],

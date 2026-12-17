@@ -40,8 +40,8 @@ export const POLICY: { title: string; body: string[] }[] = [
   {
     title: "Seus direitos e como exercê-los",
     body: [
-      "Acessar e levar os seus dados: em Perfil, \"Baixar meus dados\" gera um arquivo com tudo que guardamos sobre você.",
-      "Excluir a conta: em Perfil, \"Excluir minha conta\" apaga a conta e todos os seus dados (progresso, tentativas, medalhas, entregas e respostas identificadas). Respostas anônimas de questionários não têm ligação com você e, por isso, não podem ser localizadas nem apagadas.",
+      'Acessar e levar os seus dados: em Perfil, "Baixar meus dados" gera um arquivo com tudo que guardamos sobre você.',
+      'Excluir a conta: em Perfil, "Excluir minha conta" apaga a conta e todos os seus dados (progresso, tentativas, medalhas, entregas e respostas identificadas). Respostas anônimas de questionários não têm ligação com você e, por isso, não podem ser localizadas nem apagadas.',
       "Corrigir o nome e sair do ranking: tudo em Perfil.",
     ],
   },
@@ -52,9 +52,9 @@ export const POLICY: { title: string; body: string[] }[] = [
     ],
   },
   {
-    title: "Menores de 18 anos",
+    title: "Quem pode usar",
     body: [
-      "Se você tem menos de 18 anos, é necessária a autorização de um responsável para participar, conforme orientação da instituição. No cadastro, informamos se você é maior ou menor de idade; o professor orientador cuida de colher a autorização do responsável.",
+      "A plataforma é destinada a pessoas com 18 anos ou mais. Ao se cadastrar, você declara ter 18 anos ou mais.",
     ],
   },
   {

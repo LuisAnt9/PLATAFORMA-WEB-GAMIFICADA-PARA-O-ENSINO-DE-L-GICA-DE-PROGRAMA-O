@@ -21,7 +21,6 @@ export default function EntrarPage() {
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [agree, setAgree] = useState(false);
-  const [over18, setOver18] = useState<boolean | null>(null);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -48,16 +47,16 @@ export default function EntrarPage() {
     } else if (mode === "entrar") {
       setError(await signIn(email.trim(), password));
     } else {
-      if (!agree || over18 === null) {
+      if (!agree) {
         setError(
-          "Para criar a conta, informe sua idade e aceite a política de privacidade.",
+          "Para criar a conta, confirme que tem 18 anos ou mais e aceite a política de privacidade.",
         );
         setBusy(false);
         return;
       }
       const r = await signUp(name.trim(), email.trim(), password, {
         version: TERMS_VERSION,
-        over18,
+        over18: true,
       });
       setError(r.error);
       if (!r.error && r.needsConfirmation) {
@@ -135,14 +134,7 @@ export default function EntrarPage() {
           </label>
         )}
 
-        {mode === "cadastrar" && (
-          <Termo
-            over18={over18}
-            setOver18={setOver18}
-            agree={agree}
-            setAgree={setAgree}
-          />
-        )}
+        {mode === "cadastrar" && <Termo agree={agree} setAgree={setAgree} />}
 
         {error && (
           <p

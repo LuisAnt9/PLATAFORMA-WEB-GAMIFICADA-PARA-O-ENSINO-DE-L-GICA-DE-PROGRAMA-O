@@ -161,9 +161,7 @@ export default function AjudaPage() {
           ]}
         />
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Professores veem só as turmas que criaram. Alunos menores de 18 anos
-          precisam de autorização do responsável, colhida pelo professor
-          orientador.
+          Professores veem só as turmas que criaram.
         </p>
       </section>
 

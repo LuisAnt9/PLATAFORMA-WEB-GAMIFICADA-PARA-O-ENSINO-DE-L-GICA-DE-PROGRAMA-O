@@ -82,3 +82,5 @@ Outros comandos: `npm run lint`, `npm test`, `npm run build`, `npm run e2e` (tes
 ## Backup
 
 Veja [docs/backup.md](docs/backup.md): exportação de CSV por turma, rotina semanal e o que fazer se o Supabase pausar.
+
+Guia de uso para alunos e professores (PDF para distribuir): [docs/guia](docs/guia/Guia-de-uso-Logica-Gamificada.pdf).
